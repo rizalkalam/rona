@@ -7,7 +7,7 @@ Fase 0 dan 1 dikerjakan satu orang sampai masuk `main`, baru fitur lain dikerjak
 - [x] Tema dan font dari Figma
 - [x] Splash screen
 - [x] Beranda (tampilan saja)
-- [ ] Masuk ke `main` lewat PR
+- [x] Masuk ke `main` lewat PR
 - [ ] Keputusan nama package
 - [ ] Ikon aplikasi (masih bawaan Android)
 
@@ -49,14 +49,30 @@ Fase 0 dan 1 dikerjakan satu orang sampai masuk `main`, baru fitur lain dikerjak
 ## Nanti: Chatbot
 Menunggu instruksi. Jangan dikerjakan dulu.
 
-## Usulan pembagian tim
+## Pembagian tim (3 orang)
 
-Belum disepakati. Ganti "Anggota" dengan nama.
+Dibagi **per fitur**, bukan per layar lepas: satu orang memegang layar, ViewModel, dan datanya. Ganti "Anggota" dengan nama.
 
-| Anggota | Fase | Folder |
+### Sekarang: Masuk dan Daftar
+
+| Anggota | Tugas | Layar Figma | Branch |
+|---|---|---|---|
+| 1 | Komponen form bersama, navigasi antarlayar akun, `AkunRepository` dan data tiruan | - | `fitur/fondasi-akun` |
+| 2 | Masuk, pulihkan kata sandi, periksa kotak masuk | 01, 36, 37 | `fitur/masuk` |
+| 3 | Daftar, kebijakan privasi | 02, 38 | `fitur/daftar` |
+
+Urutan:
+
+1. Anggota 1 membuat komponen (`KolomTeks`, `KolomKataSandi`, `TombolUtama`, `BilahJudul`) di `ui/component` dan rute kosong, lalu merge.
+2. Anggota 2 dan 3 mengerjakan layar masing-masing secara paralel.
+3. ViewModel, validasi, dan sambungan antarlayar.
+
+Semua file akun ada di `ui/akun/`. Satu layar satu file, supaya tidak bentrok.
+
+### Setelahnya
+
+| Anggota | Fitur | Folder |
 |---|---|---|
-| 1 | 0, 1, review PR | `ui/theme`, `ui/component`, `ui/navigation`, `di` |
-| 2 | 3 | `ui/cek` |
-| 3 | 2, 7 (Room) | `ui/edukasi`, `ui/rawatdiri`, `data/local` |
-| 4 | 4, 5 | `ui/bantuan`, `ui/pengingat` |
-| 5 | 6, 7 (Retrofit) | `ui/akun`, `data/remote` |
+| 1 | Navigasi, Bantuan, layanan, Pengingat, review PR | `ui/navigation`, `ui/bantuan`, `ui/pengingat` |
+| 2 | Cek risiko | `ui/cek` |
+| 3 | Edukasi dan Rawat diri | `ui/edukasi`, `ui/rawatdiri` |
