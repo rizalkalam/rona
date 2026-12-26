@@ -5,9 +5,9 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 ## Kondisi terakhir (26 Desember 2026)
 
 - Selesai: tema, struktur folder, splash screen, Beranda (tampilan saja), navigasi bawah (belum berfungsi).
-- Pekerjaan itu ada di branch `fitur/tema`, belum masuk `main`.
+- Sudah masuk `main` lewat PR #1.
 - Diuji di HP Android 12. Versi Android lain dengan splash terbaru belum diuji.
-- Berikutnya: Fase 1, navigasi.
+- Berikutnya: layar Masuk dan Daftar (didahulukan dari Fase 2–5). Tim 3 orang, pembagian di `Phases.md`.
 
 ## Keputusan
 
