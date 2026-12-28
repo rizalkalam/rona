@@ -6,10 +6,12 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -18,12 +20,17 @@ import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.rona.ui.theme.RonaTheme
+import com.example.rona.di.PenyediaRepository
+import com.example.rona.ui.akun.MasukScreen
+import com.example.rona.ui.akun.MasukViewModel
 import com.example.rona.ui.beranda.BerandaScreen
 import com.example.rona.ui.navigation.NavigasiBawah
 import com.example.rona.ui.navigation.Tab
 import com.example.rona.ui.splash.SplashScreen
 
 class MainActivity : ComponentActivity() {
+    private val masukViewModel: MasukViewModel by viewModels { MasukViewModel.Factory }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -34,21 +41,36 @@ class MainActivity : ComponentActivity() {
             RonaTheme {
                 // rememberSaveable: splash tidak diulang saat layar diputar
                 var splashSelesai by rememberSaveable { mutableStateOf(false) }
-                if (splashSelesai) MainScreen()
+                if (splashSelesai) AlurAwal(masukViewModel)
                 else SplashScreen(onSelesai = { splashSelesai = true })
             }
         }
     }
 }
 
+// Sementara. Diganti NavHost di Fase 1.
 @Composable
-fun MainScreen() {
+private fun AlurAwal(masukViewModel: MasukViewModel) {
+    val sesi by PenyediaRepository.akun.sesi.collectAsState()
+    val uiState by masukViewModel.uiState.collectAsState()
+    val sesiAktif = sesi
+    if (sesiAktif != null) MainScreen(nama = sesiAktif.namaPanggilan)
+    // onDaftar disambungkan setelah layar Daftar selesai
+    else MasukScreen(
+        uiState = uiState,
+        onUbahEmail = masukViewModel::ubahEmail,
+        onUbahKataSandi = masukViewModel::ubahKataSandi,
+        onMasuk = masukViewModel::masuk
+    )
+}
+
+@Composable
+fun MainScreen(nama: String) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = { NavigasiBawah(terpilih = Tab.BERANDA, onPilih = {}) }
     ) { innerPadding ->
-        // Nama contoh, diganti nama panggilan dari sesi setelah fitur akun ada
-        BerandaScreen(nama = "Ais", modifier = Modifier.padding(innerPadding))
+        BerandaScreen(nama = nama, modifier = Modifier.padding(innerPadding))
     }
 }
 
@@ -56,6 +78,6 @@ fun MainScreen() {
 @Composable
 private fun MainScreenPreview() {
     RonaTheme {
-        MainScreen()
+        MainScreen(nama = "Ais")
     }
 }

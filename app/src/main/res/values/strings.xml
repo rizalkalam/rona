@@ -22,4 +22,24 @@
     <string name="beranda_pengingat_ket">Kapan perlu menghubungi tenaga medis</string>
     <string name="beranda_bantuan">Butuh bantuan sekarang?</string>
     <string name="beranda_bantuan_ket">Telepon 119 atau hubungi SAPA 129</string>
+
+    <string name="akun_email">Email</string>
+    <string name="akun_email_contoh">nama@email.com</string>
+    <string name="akun_email_kosong">Email belum diisi</string>
+    <string name="akun_email_salah">Format email belum benar, contoh: nama@email.com</string>
+    <string name="akun_kata_sandi">Kata sandi</string>
+    <string name="akun_kata_sandi_contoh">Masukkan kata sandi</string>
+    <string name="akun_kata_sandi_kosong">Kata sandi belum diisi</string>
+    <string name="akun_tampilkan_sandi">Tampilkan kata sandi</string>
+    <string name="akun_sembunyikan_sandi">Sembunyikan kata sandi</string>
+
+    <string name="masuk_label">SELAMAT DATANG</string>
+    <string name="masuk_judul">Masuk ke Tumbuh</string>
+    <string name="masuk_pengantar">Ruang belajar dan merawat kesehatan reproduksi untuk remaja.</string>
+    <string name="masuk_lupa_sandi">Lupa kata sandi?</string>
+    <string name="masuk_tombol">Masuk</string>
+    <string name="masuk_salah">Email atau kata sandi salah</string>
+    <string name="masuk_gagal">Belum bisa terhubung. Periksa internetmu, lalu coba lagi.</string>
+    <string name="masuk_belum_punya">Belum punya akun?</string>
+    <string name="masuk_daftar">Daftar</string>
 </resources>
