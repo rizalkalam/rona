@@ -130,7 +130,8 @@ class DaftarViewModel(
     }
 
     fun selesaiNavigasi() {
-        _uiState.update { it.copy(sesiBerhasil = null) }
+        // Isian dikosongkan supaya kata sandi tidak tertinggal di memori
+        _uiState.value = DaftarUiState()
     }
 
     companion object {

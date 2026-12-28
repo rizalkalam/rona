@@ -7,7 +7,8 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 - Selesai: tema, struktur folder, splash screen, Beranda (tampilan saja), navigasi bawah (belum berfungsi).
 - Sudah masuk `main` lewat PR #1.
 - Diuji di HP Android 12. Versi Android lain dengan splash terbaru belum diuji.
-- Berikutnya: layar Masuk dan Daftar (didahulukan dari Fase 2–5). Tim 3 orang, pembagian di `Phases.md`.
+- Masuk (PR #3) dan Buat akun (PR #4) sudah di `main`. Keduanya disambungkan di branch `fitur/sambung-akun` (28 Des 2026, menunggu review PR), diuji di HP OPPO CPH2113.
+- Berikutnya: pulihkan kata sandi (36, 37), kebijakan privasi (38), lalu navigasi Fase 1. `DaftarScreen.kt` masih memakai warna dan teks langsung, bukan tema dan `strings.xml`.
 
 ## Keputusan
 
