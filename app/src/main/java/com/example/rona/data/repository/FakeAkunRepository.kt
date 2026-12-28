@@ -9,7 +9,8 @@ import kotlinx.coroutines.flow.asStateFlow
 class FakeAkunRepository : AkunRepository {
     private class Akun(val email: String, val sandi: String, val namaPanggilan: String)
 
-    private val akunTerdaftar = listOf(
+    // Diubah jadi mutableListOf supaya akun baru bisa ditambahkan
+    private val akunTerdaftar = mutableListOf(
         Akun(email = "contoh@rona.test", sandi = "contoh123", namaPanggilan = "Ais")
     )
 
@@ -22,5 +23,17 @@ class FakeAkunRepository : AkunRepository {
         } ?: return false
         _sesi.value = Sesi(token = "token-tiruan", namaPanggilan = akun.namaPanggilan)
         return true
+    }
+
+    override suspend fun daftar(namaPanggilan: String, email: String, sandi: String): Sesi {
+        if (akunTerdaftar.any { it.email.equals(email, ignoreCase = true) }) {
+            throw IllegalStateException("Email sudah terdaftar")
+        }
+        val akunBaru = Akun(email = email, sandi = sandi, namaPanggilan = namaPanggilan)
+        akunTerdaftar.add(akunBaru)
+
+        val sesiBaru = Sesi(token = "token-tiruan", namaPanggilan = namaPanggilan)
+        _sesi.value = sesiBaru
+        return sesiBaru
     }
 }
