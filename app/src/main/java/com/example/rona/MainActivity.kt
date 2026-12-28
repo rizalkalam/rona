@@ -2,6 +2,7 @@ package com.example.rona
 
 import android.graphics.Color
 import android.os.Bundle
+import androidx.activity.compose.BackHandler
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -21,6 +22,8 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.rona.ui.theme.RonaTheme
 import com.example.rona.di.PenyediaRepository
+import com.example.rona.ui.akun.DaftarRoute
+import com.example.rona.ui.akun.DaftarViewModel
 import com.example.rona.ui.akun.MasukScreen
 import com.example.rona.ui.akun.MasukViewModel
 import com.example.rona.ui.beranda.BerandaScreen
@@ -30,6 +33,7 @@ import com.example.rona.ui.splash.SplashScreen
 
 class MainActivity : ComponentActivity() {
     private val masukViewModel: MasukViewModel by viewModels { MasukViewModel.Factory }
+    private val daftarViewModel: DaftarViewModel by viewModels { DaftarViewModel.Factory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -41,7 +45,7 @@ class MainActivity : ComponentActivity() {
             RonaTheme {
                 // rememberSaveable: splash tidak diulang saat layar diputar
                 var splashSelesai by rememberSaveable { mutableStateOf(false) }
-                if (splashSelesai) AlurAwal(masukViewModel)
+                if (splashSelesai) AlurAwal(masukViewModel, daftarViewModel)
                 else SplashScreen(onSelesai = { splashSelesai = true })
             }
         }
@@ -50,17 +54,26 @@ class MainActivity : ComponentActivity() {
 
 // Sementara. Diganti NavHost di Fase 1.
 @Composable
-private fun AlurAwal(masukViewModel: MasukViewModel) {
+private fun AlurAwal(masukViewModel: MasukViewModel, daftarViewModel: DaftarViewModel) {
     val sesi by PenyediaRepository.akun.sesi.collectAsState()
     val uiState by masukViewModel.uiState.collectAsState()
+    var diDaftar by rememberSaveable { mutableStateOf(false) }
     val sesiAktif = sesi
     if (sesiAktif != null) MainScreen(nama = sesiAktif.namaPanggilan)
-    // onDaftar disambungkan setelah layar Daftar selesai
-    else MasukScreen(
+    else if (diDaftar) {
+        BackHandler { diDaftar = false }
+        DaftarRoute(
+            viewModel = daftarViewModel,
+            // Layar berpindah sendiri karena sesi sudah terisi
+            onDaftarBerhasil = { diDaftar = false },
+            onKeMasuk = { diDaftar = false }
+        )
+    } else MasukScreen(
         uiState = uiState,
         onUbahEmail = masukViewModel::ubahEmail,
         onUbahKataSandi = masukViewModel::ubahKataSandi,
-        onMasuk = masukViewModel::masuk
+        onMasuk = masukViewModel::masuk,
+        onDaftar = { diDaftar = true }
     )
 }
 
