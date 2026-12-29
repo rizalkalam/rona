@@ -2,13 +2,13 @@
 
 Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting. Jangan isi data pribadi atau rahasia.
 
-## Kondisi terakhir (26 Desember 2026)
+## Kondisi terakhir (29 Desember 2026)
 
-- Selesai: tema, struktur folder, splash screen, Beranda (tampilan saja), navigasi bawah (belum berfungsi).
-- Sudah masuk `main` lewat PR #1.
-- Diuji di HP Android 12. Versi Android lain dengan splash terbaru belum diuji.
-- Masuk (PR #3) dan Buat akun (PR #4) sudah di `main`. Keduanya disambungkan di branch `fitur/sambung-akun` (28 Des 2026, menunggu review PR), diuji di HP OPPO CPH2113.
-- Berikutnya: pulihkan kata sandi (36, 37), kebijakan privasi (38), lalu navigasi Fase 1. `DaftarScreen.kt` masih memakai warna dan teks langsung, bukan tema dan `strings.xml`.
+- Selesai: tema, struktur folder, splash screen, Beranda, Masuk, Buat akun (PR #1, #3, #4, #5 sudah di `main`).
+- Navigasi Fase 1 di branch `fitur/navigasi` (Navigation Compose 2.10.2). Tab sudah Beranda, Edukasi, Rawat diri, Profil. Lonceng membuka Pengingat. Beranda mengikuti Figma 29 Des. Diuji di HP OPPO CPH2113. Menunggu review PR (29 Des 2026).
+- Layar Edukasi, Rawat diri, Profil, Pengingat, Cek risiko, Cari layanan, dan Bantuan masih "Segera hadir".
+- Berikutnya, urutan MVP: cek risiko, bantuan darurat, cari layanan, catatan gejala, edukasi, panduan rawat diri, profil. Belajar interaktif menyusul setelah artikel.
+- `DaftarScreen.kt` masih memakai warna dan teks langsung, bukan tema dan `strings.xml`.
 
 ## Keputusan
 
@@ -19,13 +19,19 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 | 26 Des 2026 | Semua tampilan di `ui/`, data di `data/` | Lebih mudah dipahami |
 | 26 Des 2026 | API nanti memakai Retrofit | |
 | 26 Des 2026 | Splash digambar di Compose | Tampilan sama di semua versi Android |
+| 29 Des 2026 | MVP dikerjakan dulu: cek risiko, bantuan darurat, cari layanan, catatan gejala, edukasi, rawat diri. Pengingat dan pulihkan sandi ditunda | Fokus ke alur yang bisa didemokan |
+| 29 Des 2026 | Tab Pengingat diganti Profil, dan Edukasi diletakkan sebelum Rawat diri | Permintaan desain terbaru |
+| 29 Des 2026 | Mitos atau fakta, kuis, dan kamus ditambahkan di Edukasi | Terinspirasi Healthy Teens dan Oky Indonesia |
+| 29 Des 2026 | Edukasi berisi alasan, Rawat diri berisi langkah, dan keduanya saling menautkan | Isinya sebelumnya tumpang tindih |
+| 29 Des 2026 | Isi kuis memakai jurnal asli sebagai data contoh | Untuk presentasi, belum disahkan dokter atau bidan |
 
 ## Hal yang perlu diingat
 
-- Teks "Jelajahi Tumbuh" di Beranda mengikuti Figma, kemungkinan nama lama. Belum dipastikan.
 - Nama "Ais" di Beranda masih contoh.
 - Tautan prototipe Figma tidak konsisten dengan basis aturan. Pakai tabel aturan.
 - CF di layar 46 (82%) tidak cocok dengan aturan R01.
-- Delapan layar tidak bisa dicapai di prototipe: 05, 06, 19, 83, 84, 112, 115, 144.
-- Figma belum punya tombol hapus pengingat dan keluar akun.
+- Tujuh layar tidak bisa dicapai di prototipe: 05, 06, 19, 83, 84, 112, 115.
+- Skor "4 dari 5 tepat" di layar 159 hanya contoh. Aplikasi harus menghitungnya.
+- Kamus di Figma berisi tujuh istilah, tetapi baru dua yang punya detail (161, 162).
+- Figma belum punya tombol hapus pengingat. Keluar akun sudah ada di layar 24.
 - `allowBackup` di manifest masih `true`.

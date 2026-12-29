@@ -24,16 +24,25 @@ Remaja bisa memilih keluhan, menjawab pertanyaan, menerima hasil sesuai tingkat 
 | UC08 | Cari layanan kesehatan | 21 |
 | UC09 | Artikel edukasi | 09, 10, 27–29, 33–35, 135–144 |
 | UC10 | Panduan rawat diri | 07, 25, 26, 30–32 |
-| UC11 | Pengingat | 08, 23, 24 |
+| UC11 | Pengingat (dari tombol lonceng di Beranda) | 145–147 |
 | UC12 | Catatan gejala | 22 |
+| UC13 | Profil dan keluar akun | 08, 23, 24 |
+| UC14 | Mitos atau fakta | 148–153 |
+| UC15 | Kuis singkat | 154–159 |
+| UC16 | Kamus tubuh | 160–162 |
 
-Navigasi bawah: **Beranda, Rawat diri, Edukasi, Pengingat**.
+Navigasi bawah: **Beranda, Edukasi, Rawat diri, Profil**.
+
+Mitos atau fakta, Kuis singkat, dan Kamus tubuh dibuka dari Edukasi dan bisa dipakai offline. Rawat diri menampilkan tips "Kebiasaan setiap hari".
+
+Edukasi menjelaskan alasan, sedangkan panduan Rawat diri berisi langkah praktis. Pasangannya saling menautkan: 30 dengan 141, 31 dengan 135, dan 32 dengan 10. Sarannya tidak boleh bertentangan.
 
 ## Belum masuk versi pertama
 
 - **Chatbot.** Dikembangkan nanti, mungkin paralel, setelah ada instruksi. Rancangan awalnya ada di [PRD-rona-android.md](referensi/PRD-rona-android.md).
 - Dasbor admin atau pakar (web, terpisah).
 - Mode gelap, karena Figma hanya punya mode terang.
+- Riwayat skor kuis, lencana, dan peringkat.
 
 ## Aturan produk
 
@@ -44,11 +53,13 @@ Navigasi bawah: **Beranda, Rawat diri, Edukasi, Pengingat**.
 5. Teks notifikasi netral. Topik kesehatan tidak boleh muncul di layar kunci.
 6. Konten yang belum disahkan dokter atau bidan ditandai sebagai contoh.
 7. Logika hasil mengikuti tabel basis aturan, bukan tautan prototipe Figma.
+8. Kartu mitos atau fakta dan soal kuis menampilkan jawaban, penjelasan, dan sumber jurnal. Daftar jurnalnya ada di [DESAIN-SISTEM-rona.md](referensi/DESAIN-SISTEM-rona.md) bagian 7.
+9. Skor kuis tidak disimpan dan tidak memengaruhi cek risiko.
 
 ## Keputusan yang masih terbuka
 
 - [ ] Nama package: tetap `com.example.rona` atau ganti ke `com.rona.app`
-- [ ] Pembagian anggota tim per fitur
+- [x] Pembagian anggota tim per fitur (lihat [Phases.md](Phases.md))
 - [ ] Rentang usia pengguna
-- [ ] Dokter atau bidan yang mengesahkan aturan dan artikel (semua nilai CF masih ilustrasi)
+- [ ] Dokter atau bidan yang mengesahkan aturan, artikel, kuis, dan kamus (semua nilai CF masih ilustrasi)
 - [ ] Tanggal expo dan batas pengumpulan

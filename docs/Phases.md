@@ -12,14 +12,24 @@ Fase 0 dan 1 dikerjakan satu orang sampai masuk `main`, baru fitur lain dikerjak
 - [ ] Ikon aplikasi (masih bawaan Android)
 
 ## Fase 1: Navigasi
-- [ ] Navigation Compose, NavHost, rute
-- [ ] Tab bawah berpindah layar
-- [ ] Tombol Beranda membuka tujuan yang benar
+- [x] Navigation Compose, NavHost, rute
+- [x] Tab bawah berpindah layar
+- [x] Tombol Beranda membuka tujuan yang benar
+- [x] Ubah tab menjadi Beranda, Edukasi, Rawat diri, Profil
+- [x] Tombol lonceng di Beranda membuka Pengingat
 
 ## Fase 2: Edukasi dan Rawat diri (contoh pola MVVM)
 - [ ] Model, `ArtikelRepository`, data tiruan
 - [ ] Daftar, saring, cari, detail artikel
 - [ ] Empat keadaan layar dan unit test ViewModel
+- [ ] Semua topik edukasi, tips "Kebiasaan setiap hari"
+- [ ] Panduan Rawat diri sebagai langkah bernomor, saling menautkan dengan artikel
+
+### Belajar interaktif (di dalam Edukasi)
+- [ ] Model, `BelajarRepository`, data tiruan dari 10 jurnal
+- [ ] Mitos atau fakta (148–153)
+- [ ] Kuis singkat dengan skor (154–159) dan unit test skornya
+- [ ] Kamus tubuh (160–162)
 
 ## Fase 3: Cek risiko
 - [ ] Basis pengetahuan tiruan dan `MesinInferensi` beserta unit test
@@ -36,10 +46,11 @@ Fase 0 dan 1 dikerjakan satu orang sampai masuk `main`, baru fitur lain dikerjak
 
 ## Fase 6: Akun
 - [ ] Masuk, daftar, pulihkan, privasi, keluar
+- [ ] Profil dan ubah profil
 - [ ] Sesi di DataStore
 
 ## Fase 7: Data asli
-- [ ] Room untuk artikel, aturan, pengingat
+- [ ] Room untuk artikel, aturan, kuis, kamus, pengingat
 - [ ] Retrofit saat backend siap
 - [ ] `allowBackup="false"` dan token terenkripsi
 
@@ -69,10 +80,18 @@ Urutan:
 
 Semua file akun ada di `ui/akun/`. Satu layar satu file, supaya tidak bentrok.
 
-### Setelahnya
+### Setelahnya (disepakati 29 Des 2026)
 
-| Anggota | Fitur | Folder |
-|---|---|---|
-| 1 | Navigasi, Bantuan, layanan, Pengingat, review PR | `ui/navigation`, `ui/bantuan`, `ui/pengingat` |
-| 2 | Cek risiko | `ui/cek` |
-| 3 | Edukasi dan Rawat diri | `ui/edukasi`, `ui/rawatdiri` |
+| Anggota | Urutan tugas | Folder | Branch pertama |
+|---|---|---|---|
+| Rizal | Bantuan darurat, cari layanan, catatan gejala, profil dan keluar akun, review PR | `ui/bantuan`, `ui/profil` | `fitur/bantuan` |
+| sitimuthiahmunawwiroh | Cek risiko: mesin inferensi beserta test, pilih keluhan, pertanyaan, hasil | `ui/cek` | `fitur/mesin-inferensi` |
+| aisyahputri-dev | Artikel edukasi, rawat diri, lalu mitos atau fakta, kuis, kamus | `ui/edukasi`, `ui/rawatdiri`, `ui/belajar` | `fitur/edukasi` |
+
+Sebelum paralel: merge navigasi, lalu satu PR kecil untuk komponen bersama (`KartuBaris` dipindah ke `ui/component`, `BilahJudul` dibuat).
+
+Supaya tidak bentrok:
+
+- Di `AppNavigasi.kt`, `Rute.kt`, dan `PenyediaRepository.kt`, ubah hanya bagian fitur sendiri, dan sering tarik `main`.
+- Teks per fitur di file sendiri, misalnya `strings_cek.xml` dan `strings_edukasi.xml`.
+- PR kecil, misalnya mesin inferensi beserta test lebih dulu, layarnya menyusul.
