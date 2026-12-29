@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -29,10 +28,8 @@ fun SegeraHadir(
             .padding(horizontal = 22.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        if (onKembali != null) {
-            TextButton(onClick = onKembali) { Text(stringResource(R.string.kembali)) }
-        }
-        Text(judul, style = MaterialTheme.typography.headlineMedium)
+        if (onKembali != null) BilahJudul(judul, onKembali)
+        else Text(judul, style = MaterialTheme.typography.headlineMedium)
         Text(
             text = keterangan,
             style = MaterialTheme.typography.bodyLarge,
