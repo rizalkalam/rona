@@ -1,6 +1,6 @@
 # rona.
 
-Aplikasi Android untuk remaja: cek risiko keluhan kesehatan reproduksi, edukasi, rawat diri, pengingat, dan bantuan darurat.
+Aplikasi Android untuk remaja: cek risiko keluhan kesehatan reproduksi, edukasi, kuis, kamus tubuh, rawat diri, pengingat, dan bantuan darurat.
 
 Status: tahap fondasi. Splash screen dan tampilan Beranda sudah ada. Data masih tiruan.
 

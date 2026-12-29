@@ -27,11 +27,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.rona.R
 
-enum class Tab(@StringRes val label: Int, @DrawableRes val ikon: Int) {
-    BERANDA(R.string.tab_beranda, R.drawable.ic_tab_home),
-    RAWAT_DIRI(R.string.tab_rawat_diri, R.drawable.ic_tab_leaf),
-    EDUKASI(R.string.tab_edukasi, R.drawable.ic_tab_book),
-    PENGINGAT(R.string.tab_pengingat, R.drawable.ic_tab_bell),
+enum class Tab(val rute: String, @StringRes val label: Int, @DrawableRes val ikon: Int) {
+    BERANDA(Rute.BERANDA, R.string.tab_beranda, R.drawable.ic_tab_home),
+    EDUKASI(Rute.EDUKASI, R.string.tab_edukasi, R.drawable.ic_tab_book),
+    RAWAT_DIRI(Rute.RAWAT_DIRI, R.string.tab_rawat_diri, R.drawable.ic_tab_leaf),
+    PROFIL(Rute.PROFIL, R.string.tab_profil, R.drawable.ic_tab_user),
 }
 
 @Composable

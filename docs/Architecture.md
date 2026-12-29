@@ -19,7 +19,7 @@ Screen  →  ViewModel  →  Repository  →  sumber data (tiruan / Room / Retro
 │   ├── navigation/     navigasi bawah, nanti NavHost dan rute
 │   ├── splash/         SplashScreen
 │   ├── beranda/        BerandaScreen
-│   └── cek/  edukasi/  rawatdiri/  pengingat/  bantuan/  akun/
+│   └── cek/  edukasi/  belajar/  rawatdiri/  profil/  pengingat/  bantuan/  akun/
 ├── data/
 │   ├── model/          data class
 │   ├── repository/     interface dan implementasinya
@@ -48,6 +48,10 @@ Sistem pakar dengan forward chaining dan Certainty Factor, berjalan di HP.
 - Jawaban hanya disimpan di memori.
 
 Rute, class diagram, ERD, dan sequence diagram ada di [DESAIN-SISTEM-rona.md](referensi/DESAIN-SISTEM-rona.md). Nama folder di kode mengikuti dokumen ini.
+
+## Belajar interaktif
+
+Mitos atau fakta, kuis, dan kamus memakai `BelajarViewModel` dan `BelajarRepository` di `ui/belajar/`. Isinya ada di HP, jadi bisa dipakai offline. Jawaban dan skor kuis hanya ada di memori.
 
 ## API (Retrofit)
 

@@ -47,11 +47,11 @@ import com.example.rona.ui.theme.RonaTheme
 fun BerandaScreen(
     nama: String,
     modifier: Modifier = Modifier,
-    onNotifikasi: () -> Unit = {},
     onCekRisiko: () -> Unit = {},
     onRawatDiri: () -> Unit = {},
     onEdukasi: () -> Unit = {},
     onPengingat: () -> Unit = {},
+    onCariLayanan: () -> Unit = {},
     onBantuan: () -> Unit = {},
 ) {
     Column(
@@ -61,7 +61,7 @@ fun BerandaScreen(
             .padding(start = 22.dp, end = 22.dp, top = 8.dp, bottom = 14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Identitas(onNotifikasi)
+        Identitas(onPengingat)
         Sapaan(nama)
         KartuCekRisiko(onCekRisiko)
         Text(
@@ -73,14 +73,6 @@ fun BerandaScreen(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             KartuJelajah(
-                ikon = R.drawable.ic_leaf_card,
-                judul = stringResource(R.string.tab_rawat_diri),
-                keterangan = stringResource(R.string.beranda_rawat_diri_ket),
-                warna = MaterialTheme.colorScheme.secondaryContainer,
-                onClick = onRawatDiri,
-                modifier = Modifier.weight(1f).fillMaxHeight()
-            )
-            KartuJelajah(
                 ikon = R.drawable.ic_book_card,
                 judul = stringResource(R.string.tab_edukasi),
                 keterangan = stringResource(R.string.beranda_edukasi_ket),
@@ -88,16 +80,24 @@ fun BerandaScreen(
                 onClick = onEdukasi,
                 modifier = Modifier.weight(1f).fillMaxHeight()
             )
+            KartuJelajah(
+                ikon = R.drawable.ic_leaf_card,
+                judul = stringResource(R.string.tab_rawat_diri),
+                keterangan = stringResource(R.string.beranda_rawat_diri_ket),
+                warna = MaterialTheme.colorScheme.secondaryContainer,
+                onClick = onRawatDiri,
+                modifier = Modifier.weight(1f).fillMaxHeight()
+            )
         }
         KartuBaris(
-            ikon = R.drawable.ic_bell,
-            judul = stringResource(R.string.beranda_pengingat),
-            keterangan = stringResource(R.string.beranda_pengingat_ket),
+            ikon = R.drawable.ic_pin,
+            judul = stringResource(R.string.beranda_layanan),
+            keterangan = stringResource(R.string.beranda_layanan_ket),
             warnaLencana = HijauPucat,
             warna = MaterialTheme.colorScheme.surfaceContainer,
             warnaGaris = MaterialTheme.colorScheme.outlineVariant,
             warnaJudul = MaterialTheme.colorScheme.onSurface,
-            onClick = onPengingat
+            onClick = onCariLayanan
         )
         KartuBaris(
             ikon = R.drawable.ic_shield,
@@ -113,7 +113,7 @@ fun BerandaScreen(
 }
 
 @Composable
-private fun Identitas(onNotifikasi: () -> Unit) {
+private fun Identitas(onPengingat: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp)
@@ -121,14 +121,14 @@ private fun Identitas(onNotifikasi: () -> Unit) {
         LogoRona()
         Spacer(Modifier.weight(1f))
         Surface(
-            onClick = onNotifikasi,
+            onClick = onPengingat,
             shape = MaterialTheme.shapes.small,
             color = MaterialTheme.colorScheme.surfaceContainer
         ) {
             Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
                 Icon(
                     painterResource(R.drawable.ic_bell),
-                    contentDescription = stringResource(R.string.beranda_notifikasi),
+                    contentDescription = stringResource(R.string.pengingat_judul),
                     tint = Color.Unspecified
                 )
             }

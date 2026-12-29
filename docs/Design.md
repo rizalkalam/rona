@@ -11,7 +11,7 @@ Sumber: [Figma rona.](https://www.figma.com/design/3C2bUhTPqg9YGh5aLcow9a/rona.?
 | HijauMuda | `#D9EFE1` | kartu cek risiko, tab aktif |
 | HijauPucat | `#EDF5EE` | lencana, catatan |
 | UnguMuda / UnguTua | `#EBE8FA` / `#443C73` | Rawat diri |
-| JinggaMuda / CokelatTua | `#FFE9DB` / `#753D23` | Edukasi |
+| JinggaMuda / CokelatTua | `#FFE9DB` / `#753D23` | Edukasi, tombol "Mitos" |
 | Latar | `#F9FAF7` | background |
 | TeksUtama | `#172D27` | judul dan isi |
 | TeksSekunder | `#4E625A` | keterangan |
@@ -46,6 +46,19 @@ Font **Plus Jakarta Sans** (lisensi OFL di `app/src/main/assets/licenses/`).
 - Sudut: kecil 12, sedang 16, besar 21. Tombol utama 15, kartu jelajah 18.
 - Jarak tepi layar 22, jarak antarbagian 12.
 - Tombol utama minimal setinggi 50.
+
+## Panduan Rawat diri (layar 30–32)
+
+- Satu kartu berisi empat langkah bernomor. Nomor memakai lingkaran `#D9EFE1` dan teks `#1F5A48`.
+- Kartu panduan di daftar menulis "4 langkah", bukan lama baca.
+- Tombol utama "Pelajari alasannya" membuka artikel. Di artikel, tombol kecil "Lihat panduannya" membuka panduan.
+
+## Belajar interaktif (layar 148–162)
+
+- Kartu pernyataan ungu `#EBE8FA`, tombol Mitos jingga, tombol Fakta hijau muda.
+- Jawaban tepat: kartu `#D9EFE1`. Belum tepat: kartu `#FFF0E0` dengan label `#9B421D`. Labelnya selalu berupa teks, tidak hanya warna.
+- Bilah kemajuan lima ruas dan tulisan "1 dari 5" di atas soal.
+- Sitasi jurnal memakai teks kecil di bawah penjelasan dan bisa diketuk.
 
 ## Komponen yang sudah ada
 
