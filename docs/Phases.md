@@ -85,7 +85,7 @@ Semua file akun ada di `ui/akun/`. Satu layar satu file, supaya tidak bentrok.
 | Anggota | Urutan tugas | Folder | Branch pertama |
 |---|---|---|---|
 | Rizal | Bantuan darurat, cari layanan, catatan gejala, profil dan keluar akun, review PR | `ui/bantuan`, `ui/profil` | `fitur/bantuan` |
-| sitimuthiahmunawwiroh | Cek risiko: mesin inferensi beserta test, pilih keluhan, pertanyaan, hasil | `ui/cek` | `fitur/mesin-inferensi` |
+| sitimuthiahmunawwiroh | Skrining keluhan (cek risiko): perhitungan risiko beserta test, pilih keluhan, pertanyaan, hasil | `ui/cek` | `fitur/skrining-keluhan` |
 | aisyahputri-dev | Artikel edukasi, rawat diri, lalu mitos atau fakta, kuis, kamus | `ui/edukasi`, `ui/rawatdiri`, `ui/belajar` | `fitur/edukasi` |
 
 Sebelum paralel: merge navigasi, lalu satu PR kecil untuk komponen bersama (`KartuBaris` dipindah ke `ui/component`, `BilahJudul` dibuat).
@@ -94,4 +94,4 @@ Supaya tidak bentrok:
 
 - Di `AppNavigasi.kt`, `Rute.kt`, dan `PenyediaRepository.kt`, ubah hanya bagian fitur sendiri, dan sering tarik `main`.
 - Teks per fitur di file sendiri, misalnya `strings_cek.xml` dan `strings_edukasi.xml`.
-- PR kecil, misalnya mesin inferensi beserta test lebih dulu, layarnya menyusul.
+- PR kecil, misalnya perhitungan risiko beserta test lebih dulu, layarnya menyusul.

@@ -65,11 +65,14 @@ Font **Plus Jakarta Sans** (lisensi OFL di `app/src/main/assets/licenses/`).
 | Komponen | File |
 |---|---|
 | `LogoRona` | `ui/component/LogoRona.kt` |
+| `TombolUtama` | `ui/component/TombolUtama.kt` |
+| `KolomTeks`, `KolomKataSandi` | `ui/component/` |
+| `BilahJudul` (tombol kembali dan judul) | `ui/component/BilahJudul.kt` |
+| `KartuBaris` (ikon dan keterangan boleh kosong) | `ui/component/KartuBaris.kt` |
+| `Kartu`, `Lencana` | `ui/component/Kartu.kt` |
 | `NavigasiBawah` | `ui/navigation/NavigasiBawah.kt` |
 | Splash screen (1,2 detik) | `ui/splash/SplashScreen.kt` |
 | Beranda | `ui/beranda/BerandaScreen.kt` |
-
-`KartuBaris` (kartu dengan ikon dan panah) masih ada di Beranda. Pindahkan ke `ui/component` saat dipakai layar kedua.
 
 ## Cara menerapkan layar baru
 

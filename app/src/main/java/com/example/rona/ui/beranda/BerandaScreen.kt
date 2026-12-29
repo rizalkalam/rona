@@ -6,7 +6,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -30,14 +29,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.rona.R
+import com.example.rona.ui.component.Kartu
+import com.example.rona.ui.component.KartuBaris
+import com.example.rona.ui.component.Lencana
 import com.example.rona.ui.component.LogoRona
-import com.example.rona.ui.theme.HijauPucat
 import com.example.rona.ui.theme.MerahGaris
 import com.example.rona.ui.theme.MerahPucat
 import com.example.rona.ui.theme.RonaTheme
@@ -93,10 +93,6 @@ fun BerandaScreen(
             ikon = R.drawable.ic_pin,
             judul = stringResource(R.string.beranda_layanan),
             keterangan = stringResource(R.string.beranda_layanan_ket),
-            warnaLencana = HijauPucat,
-            warna = MaterialTheme.colorScheme.surfaceContainer,
-            warnaGaris = MaterialTheme.colorScheme.outlineVariant,
-            warnaJudul = MaterialTheme.colorScheme.onSurface,
             onClick = onCariLayanan
         )
         KartuBaris(
@@ -239,73 +235,6 @@ private fun KartuJelajah(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-        }
-    }
-}
-
-@Composable
-private fun KartuBaris(
-    @DrawableRes ikon: Int,
-    judul: String,
-    keterangan: String,
-    warnaLencana: Color,
-    warna: Color,
-    warnaGaris: Color,
-    warnaJudul: Color,
-    onClick: () -> Unit,
-) {
-    Kartu(onClick, warna, MaterialTheme.shapes.medium, border = BorderStroke(1.dp, warnaGaris)) {
-        Row(
-            modifier = Modifier.padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Lencana(ikon, 40, 13, warnaLencana)
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                Text(judul, style = MaterialTheme.typography.titleSmall, color = warnaJudul)
-                Text(
-                    keterangan,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Icon(
-                painterResource(R.drawable.ic_chevron),
-                contentDescription = null,
-                tint = Color.Unspecified
-            )
-        }
-    }
-}
-
-@Composable
-private fun Kartu(
-    onClick: () -> Unit,
-    warna: Color,
-    bentuk: Shape,
-    modifier: Modifier = Modifier,
-    border: BorderStroke? = null,
-    isi: @Composable ColumnScope.() -> Unit,
-) {
-    Surface(
-        onClick = onClick,
-        shape = bentuk,
-        color = warna,
-        border = border,
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Column(content = isi)
-    }
-}
-
-@Composable
-private fun Lencana(@DrawableRes ikon: Int, ukuran: Int, sudut: Int, warna: Color) {
-    Surface(shape = RoundedCornerShape(sudut.dp), color = warna) {
-        Box(Modifier.size(ukuran.dp), contentAlignment = Alignment.Center) {
-            Icon(painterResource(ikon), contentDescription = null, tint = Color.Unspecified)
         }
     }
 }

@@ -5,7 +5,8 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 ## Kondisi terakhir (29 Desember 2026)
 
 - Selesai: tema, struktur folder, splash screen, Beranda, Masuk, Buat akun (PR #1, #3, #4, #5 sudah di `main`).
-- Navigasi Fase 1 di branch `fitur/navigasi` (Navigation Compose 2.10.2). Tab sudah Beranda, Edukasi, Rawat diri, Profil. Lonceng membuka Pengingat. Beranda mengikuti Figma 29 Des. Diuji di HP OPPO CPH2113. Menunggu review PR (29 Des 2026).
+- Navigasi Fase 1 (Navigation Compose 2.10.2). Tab sudah Beranda, Edukasi, Rawat diri, Profil. Lonceng membuka Pengingat. Beranda mengikuti Figma 29 Des. Diuji di HP OPPO CPH2113. Sudah di `main` lewat PR #6.
+- Komponen bersama `BilahJudul` dan `KartuBaris` di branch `fitur/komponen-bersama`.
 - Layar Edukasi, Rawat diri, Profil, Pengingat, Cek risiko, Cari layanan, dan Bantuan masih "Segera hadir".
 - Berikutnya, urutan MVP: cek risiko, bantuan darurat, cari layanan, catatan gejala, edukasi, panduan rawat diri, profil. Belajar interaktif menyusul setelah artikel.
 - `DaftarScreen.kt` masih memakai warna dan teks langsung, bukan tema dan `strings.xml`.
