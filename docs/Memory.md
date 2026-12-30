@@ -2,12 +2,14 @@
 
 Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting. Jangan isi data pribadi atau rahasia.
 
-## Kondisi terakhir (29 Desember 2026)
+## Kondisi terakhir (30 Desember 2026)
 
 - Selesai: tema, struktur folder, splash screen, Beranda, Masuk, Buat akun (PR #1, #3, #4, #5 sudah di `main`).
 - Navigasi Fase 1 (Navigation Compose 2.10.2). Tab sudah Beranda, Edukasi, Rawat diri, Profil. Lonceng membuka Pengingat. Beranda mengikuti Figma 29 Des. Diuji di HP OPPO CPH2113. Sudah di `main` lewat PR #6.
 - Komponen bersama `BilahJudul` dan `KartuBaris` di branch `fitur/komponen-bersama`.
-- Layar Edukasi, Rawat diri, Profil, Pengingat, Cek risiko, Cari layanan, dan Bantuan masih "Segera hadir".
+- Artikel edukasi (daftar, saring, cari, semua topik, detail), 14 artikel tiruan dari Figma. Belum dijalankan di HP.
+- Mitos atau fakta, Kuis, dan Kamus sudah punya rute, isinya masih "Segera hadir". Tombol "Lihat panduannya" sementara membuka tab Rawat diri.
+- Layar Rawat diri, Profil, Pengingat, Cek risiko, Cari layanan, dan Bantuan masih "Segera hadir".
 - Berikutnya, urutan MVP: cek risiko, bantuan darurat, cari layanan, catatan gejala, edukasi, panduan rawat diri, profil. Belajar interaktif menyusul setelah artikel.
 - `DaftarScreen.kt` masih memakai warna dan teks langsung, bukan tema dan `strings.xml`.
 
@@ -28,6 +30,8 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 
 ## Hal yang perlu diingat
 
+- Artikel 143 (tablet tambah darah) dan 139 (PPP 28 hari) menyebut aturan minum obat, padahal aturan produk nomor 2 melarang nama obat dan dosis. Teksnya masih mengikuti Figma. Perlu diputuskan.
+- ViewModel Edukasi belum punya unit test, karena `kotlinx-coroutines-test` belum dipasang. Logika saring dan cari sudah diuji di `ArtikelUiStateTest`.
 - Nama "Ais" di Beranda masih contoh.
 - Tautan prototipe Figma tidak konsisten dengan basis aturan. Pakai tabel aturan.
 - CF di layar 46 (82%) tidak cocok dengan aturan R01.

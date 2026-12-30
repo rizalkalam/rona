@@ -19,10 +19,12 @@ Fase 0 dan 1 dikerjakan satu orang sampai masuk `main`, baru fitur lain dikerjak
 - [x] Tombol lonceng di Beranda membuka Pengingat
 
 ## Fase 2: Edukasi dan Rawat diri (contoh pola MVVM)
-- [ ] Model, `ArtikelRepository`, data tiruan
-- [ ] Daftar, saring, cari, detail artikel
-- [ ] Empat keadaan layar dan unit test ViewModel
-- [ ] Semua topik edukasi, tips "Kebiasaan setiap hari"
+- [x] Model, `ArtikelRepository`, data tiruan
+- [x] Daftar, saring, cari, detail artikel
+- [x] Empat keadaan layar
+- [ ] Unit test ViewModel (butuh `kotlinx-coroutines-test`)
+- [x] Semua topik edukasi
+- [ ] Tips "Kebiasaan setiap hari"
 - [ ] Panduan Rawat diri sebagai langkah bernomor, saling menautkan dengan artikel
 
 ### Belajar interaktif (di dalam Edukasi)

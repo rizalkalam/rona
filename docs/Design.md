@@ -69,6 +69,9 @@ Font **Plus Jakarta Sans** (lisensi OFL di `app/src/main/assets/licenses/`).
 | `KolomTeks`, `KolomKataSandi` | `ui/component/` |
 | `BilahJudul` (tombol kembali dan judul) | `ui/component/BilahJudul.kt` |
 | `KartuBaris` (ikon dan keterangan boleh kosong) | `ui/component/KartuBaris.kt` |
+| `IsiBaris` (isi `KartuBaris` tanpa kartu) | `ui/component/KartuBaris.kt` |
+| `KolomCari` | `ui/component/KolomCari.kt` |
+| Edukasi, Semua topik, Detail artikel | `ui/edukasi/` |
 | `Kartu`, `Lencana` | `ui/component/Kartu.kt` |
 | `NavigasiBawah` | `ui/navigation/NavigasiBawah.kt` |
 | Splash screen (1,2 detik) | `ui/splash/SplashScreen.kt` |
