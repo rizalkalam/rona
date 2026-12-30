@@ -1,12 +1,13 @@
 package com.example.rona.ui.akun
 
 import android.util.Patterns
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.rona.data.model.Sesi
+import com.example.rona.data.remote.HasilApi
 import com.example.rona.data.repository.AkunRepository
 import com.example.rona.di.PenyediaRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,9 +23,8 @@ data class DaftarUiState(
     val kesalahanNama: String? = null,
     val kesalahanEmail: String? = null,
     val kesalahanKataSandi: String? = null,
-    val pesanKesalahan: String? = null,
+    @StringRes val pesanKesalahan: Int? = null,
     val sedangMemuat: Boolean = false,
-    val sesiBerhasil: Sesi? = null
 )
 
 class DaftarViewModel(
@@ -68,7 +68,8 @@ class DaftarViewModel(
         _uiState.update {
             it.copy(
                 namaPanggilan = "Nara",
-                email = "nara@email.com",
+                // Server dipakai bersama, jadi email contoh dibuat berbeda setiap kali
+                email = "nara${(1000..999999).random()}@example.com",
                 kataSandi = "Rahasia123",
                 kesalahanNama = null,
                 kesalahanEmail = null,
@@ -80,11 +81,16 @@ class DaftarViewModel(
 
     fun daftar() {
         val state = _uiState.value
+        if (state.sedangMemuat) return
         val nama = state.namaPanggilan.trim()
         val email = state.email.trim()
         val sandi = state.kataSandi
 
-        val errorNama = if (nama.isEmpty()) "Nama panggilan belum diisi" else null
+        val errorNama = when {
+            nama.isEmpty() -> "Nama panggilan belum diisi"
+            nama.length > 50 -> "Nama panggilan maksimal 50 karakter"
+            else -> null
+        }
         val errorEmail = when {
             email.isEmpty() -> "Email belum diisi"
             !Patterns.EMAIL_ADDRESS.matcher(email).matches() ->
@@ -93,7 +99,8 @@ class DaftarViewModel(
         }
         val errorSandi = when {
             sandi.isEmpty() -> "Kata sandi belum diisi"
-            sandi.length < 6 -> "Kata sandi minimal 6 karakter"
+            sandi.length < 8 -> "Kata sandi minimal 8 karakter"
+            sandi.length > 72 -> "Kata sandi maksimal 72 karakter"
             else -> null
         }
 
@@ -108,30 +115,23 @@ class DaftarViewModel(
             return
         }
 
+        _uiState.update { it.copy(sedangMemuat = true, pesanKesalahan = null) }
         viewModelScope.launch {
-            _uiState.update { it.copy(sedangMemuat = true, pesanKesalahan = null) }
-            try {
-                val hasil = akunRepository.daftar(nama, email, sandi)
-                _uiState.update {
-                    it.copy(
+            val hasil = akunRepository.daftar(nama, email, sandi)
+            _uiState.update {
+                when (hasil) {
+                    // Isian dikosongkan supaya kata sandi tidak tertinggal di memori
+                    is HasilApi.Berhasil -> DaftarUiState()
+                    is HasilApi.Gagal -> it.copy(sedangMemuat = false, pesanKesalahan = hasil.pesan)
+                    is HasilApi.IsianSalah -> it.copy(
                         sedangMemuat = false,
-                        sesiBerhasil = hasil
-                    )
-                }
-            } catch (e: Exception) {
-                _uiState.update {
-                    it.copy(
-                        sedangMemuat = false,
-                        pesanKesalahan = e.message ?: "Gagal membuat akun, silakan coba lagi"
+                        kesalahanNama = hasil.pesan["nama_panggilan"],
+                        kesalahanEmail = hasil.pesan["email"],
+                        kesalahanKataSandi = hasil.pesan["password"]
                     )
                 }
             }
         }
-    }
-
-    fun selesaiNavigasi() {
-        // Isian dikosongkan supaya kata sandi tidak tertinggal di memori
-        _uiState.value = DaftarUiState()
     }
 
     companion object {

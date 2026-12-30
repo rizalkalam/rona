@@ -1,21 +1,21 @@
 package com.example.rona.data.repository
 
 import com.example.rona.data.model.Sesi
+import com.example.rona.data.remote.HasilApi
 import kotlinx.coroutines.flow.StateFlow
 
 interface AkunRepository {
     /** Null berarti belum masuk. */
     val sesi: StateFlow<Sesi?>
 
-    /**
-     * - Mengembalikan false kalau email atau kata sandi tidak cocok.
-     * - Melempar IOException kalau server tidak bisa dihubungi.
-     */
-    suspend fun masuk(email: String, sandi: String): Boolean
+    /** False selama sesi tersimpan belum selesai dibaca. */
+    val siap: StateFlow<Boolean>
 
-    /**
-     * Mendaftarkan akun baru dan langsung membuat sesi.
-     * Melempar IllegalStateException kalau email sudah terdaftar.
-     */
-    suspend fun daftar(namaPanggilan: String, email: String, sandi: String): Sesi
+    suspend fun masuk(email: String, sandi: String): HasilApi<Sesi>
+
+    /** Mendaftarkan akun baru dan langsung membuat sesi. */
+    suspend fun daftar(namaPanggilan: String, email: String, sandi: String): HasilApi<Sesi>
+
+    /** Sesi di HP selalu dihapus, walaupun server tidak bisa dihubungi. */
+    suspend fun keluar()
 }

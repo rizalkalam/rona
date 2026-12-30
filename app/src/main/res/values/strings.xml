@@ -33,8 +33,12 @@
     <string name="akun_tampilkan_sandi">Tampilkan kata sandi</string>
     <string name="akun_sembunyikan_sandi">Sembunyikan kata sandi</string>
 
+    <string name="akun_server_bermasalah">Server sedang bermasalah. Coba lagi nanti.</string>
+    <string name="akun_terlalu_sering">Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.</string>
+    <string name="akun_keluar">Keluar</string>
+
     <string name="masuk_label">SELAMAT DATANG</string>
-    <string name="masuk_judul">Masuk ke Tumbuh</string>
+    <string name="masuk_judul">Masuk ke rona.</string>
     <string name="masuk_pengantar">Ruang belajar dan merawat kesehatan reproduksi untuk remaja.</string>
     <string name="masuk_lupa_sandi">Lupa kata sandi?</string>
     <string name="masuk_tombol">Masuk</string>

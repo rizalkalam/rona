@@ -47,14 +47,21 @@ Fase 0 dan 1 dikerjakan satu orang sampai masuk `main`, baru fitur lain dikerjak
 - [ ] WorkManager dan notifikasi
 
 ## Fase 6: Akun
-- [ ] Masuk, daftar, pulihkan, privasi, keluar
-- [ ] Profil dan ubah profil
-- [ ] Sesi di DataStore
+Daftar, masuk, dan keluar sudah tersedia di server, jadi bisa langsung disambungkan. Langkahnya ada di [Api](Api.md).
+
+- [x] Izin `INTERNET`, library Retrofit, dan `API_BASE_URL`
+- [x] `AkunApi`, `KlienApi`, dan `HasilApi`
+- [x] `ApiAkunRepository` untuk daftar, masuk, dan keluar
+- [x] Sesi di DataStore dengan token terenkripsi
+- [x] `allowBackup="false"`
+- [x] Pesan kesalahan di layar Masuk dan Daftar
+- [ ] Unit test ViewModel dengan `FakeAkunRepository`
+- [ ] Privasi
+- [ ] Pulihkan, profil, dan ubah profil dengan data tiruan
 
 ## Fase 7: Data asli
 - [ ] Room untuk artikel, aturan, kuis, kamus, pengingat
-- [ ] Retrofit saat backend siap
-- [ ] `allowBackup="false"` dan token terenkripsi
+- [ ] Profil dan pulihkan kata sandi lewat server, saat endpoint-nya siap
 
 ## Fase 8: Penyelesaian
 - [ ] Pengujian alur lengkap, aksesibilitas, animasi
