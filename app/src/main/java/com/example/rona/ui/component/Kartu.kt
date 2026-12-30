@@ -41,10 +41,16 @@ fun Kartu(
 
 /** Kotak kecil bersudut tumpul berisi ikon. */
 @Composable
-fun Lencana(@DrawableRes ikon: Int, ukuran: Int, sudut: Int, warna: Color) {
+fun Lencana(
+    @DrawableRes ikon: Int,
+    ukuran: Int,
+    sudut: Int,
+    warna: Color,
+    warnaIkon: Color = Color.Unspecified,
+) {
     Surface(shape = RoundedCornerShape(sudut.dp), color = warna) {
         Box(Modifier.size(ukuran.dp), contentAlignment = Alignment.Center) {
-            Icon(painterResource(ikon), contentDescription = null, tint = Color.Unspecified)
+            Icon(painterResource(ikon), contentDescription = null, tint = warnaIkon)
         }
     }
 }

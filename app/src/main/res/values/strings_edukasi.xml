@@ -1,0 +1,41 @@
+<resources>
+    <string name="edukasi_label">BELAJAR TANPA CANGGUNG</string>
+    <string name="edukasi_pengantar">Kenali pubertas, organ reproduksi, dan perubahan tubuh yang wajar.</string>
+    <string name="edukasi_cari">Cari topik kesehatan</string>
+    <string name="edukasi_mitos">Mitos atau fakta?</string>
+    <string name="edukasi_kuis">Kuis singkat</string>
+    <string name="edukasi_kamus">Kamus tubuh</string>
+
+    <string name="edukasi_semua">Semua</string>
+    <string name="edukasi_laki_laki">Laki-laki</string>
+    <string name="edukasi_perempuan">Perempuan</string>
+    <string name="edukasi_untuk_semua">Untuk semua</string>
+    <string name="edukasi_info">%1$s · %2$d menit</string>
+
+    <string name="edukasi_baca">Baca artikel →</string>
+    <string name="edukasi_bacaan_semua">Bacaan sesuai topik</string>
+    <string name="edukasi_bacaan_laki_laki">Bacaan untuk laki-laki</string>
+    <string name="edukasi_bacaan_perempuan">Bacaan untuk perempuan</string>
+    <string name="edukasi_lihat_semua">Lihat semua</string>
+    <string name="edukasi_hasil_cari">Hasil pencarian</string>
+
+    <string name="edukasi_semua_topik">Semua topik</string>
+    <string name="edukasi_semua_topik_cari">Cari topik, misalnya nyeri haid</string>
+    <string name="edukasi_topik_pubertas">Pubertas dan tubuh</string>
+    <string name="edukasi_topik_haid">Haid dan keputihan</string>
+    <string name="edukasi_topik_keluhan">Keluhan dan infeksi</string>
+    <string name="edukasi_topik_bantuan">Perlu bantuan medis</string>
+
+    <string name="edukasi_memuat">Memuat artikel</string>
+    <string name="edukasi_kosong">Topik belum ditemukan. Coba kata lain.</string>
+    <string name="edukasi_gagal">Artikel belum bisa dimuat.</string>
+    <string name="edukasi_tidak_ada">Artikel ini tidak ditemukan.</string>
+    <string name="coba_lagi">Coba lagi</string>
+
+    <string name="artikel_panduan">Lihat panduannya →</string>
+    <string name="artikel_sumber">Sumber</string>
+    <string name="artikel_peninjau">Ditinjau oleh: %1$s</string>
+    <string name="artikel_belum_ditinjau">Isi contoh. Belum ditinjau dokter atau bidan.</string>
+    <string name="artikel_kembali">Kembali ke edukasi</string>
+    <string name="artikel_catatan">Artikel ini untuk edukasi dan tidak menggantikan pemeriksaan tenaga medis.</string>
+</resources>

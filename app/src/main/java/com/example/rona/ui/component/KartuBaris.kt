@@ -34,34 +34,48 @@ fun KartuBaris(
     warna: Color = MaterialTheme.colorScheme.surfaceContainer,
     warnaGaris: Color = MaterialTheme.colorScheme.outlineVariant,
     warnaJudul: Color = MaterialTheme.colorScheme.onSurface,
+    warnaIkon: Color = Color.Unspecified,
 ) {
     val bentuk = if (ikon != null) MaterialTheme.shapes.medium else RoundedCornerShape(15.dp)
     Kartu(onClick, warna, bentuk, modifier, border = BorderStroke(1.dp, warnaGaris)) {
-        Row(
-            modifier = Modifier.heightIn(min = 55.dp).padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(if (ikon != null) 12.dp else 10.dp)
+        IsiBaris(judul, keterangan, ikon, warnaLencana, warnaIkon, warnaJudul)
+    }
+}
+
+/** Isi [KartuBaris] tanpa kartunya, untuk beberapa baris di dalam satu kartu. */
+@Composable
+fun IsiBaris(
+    judul: String,
+    keterangan: String? = null,
+    @DrawableRes ikon: Int? = null,
+    warnaLencana: Color = HijauPucat,
+    warnaIkon: Color = Color.Unspecified,
+    warnaJudul: Color = MaterialTheme.colorScheme.onSurface,
+) {
+    Row(
+        modifier = Modifier.heightIn(min = 55.dp).padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(if (ikon != null) 12.dp else 10.dp)
+    ) {
+        if (ikon != null) Lencana(ikon, 40, 13, warnaLencana, warnaIkon)
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            if (ikon != null) Lencana(ikon, 40, 13, warnaLencana)
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                Text(judul, style = MaterialTheme.typography.titleSmall, color = warnaJudul)
-                if (keterangan != null) {
-                    Text(
-                        keterangan,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+            Text(judul, style = MaterialTheme.typography.titleSmall, color = warnaJudul)
+            if (keterangan != null) {
+                Text(
+                    keterangan,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-            Icon(
-                painterResource(R.drawable.ic_chevron),
-                contentDescription = null,
-                tint = Color.Unspecified
-            )
         }
+        Icon(
+            painterResource(R.drawable.ic_chevron),
+            contentDescription = null,
+            tint = Color.Unspecified
+        )
     }
 }
 

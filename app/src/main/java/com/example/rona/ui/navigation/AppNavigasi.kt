@@ -6,14 +6,19 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.rona.R
+import com.example.rona.data.model.TujuanLanjutan
 import com.example.rona.di.PenyediaRepository
 import com.example.rona.ui.akun.DaftarRoute
 import com.example.rona.ui.akun.DaftarViewModel
@@ -22,6 +27,11 @@ import com.example.rona.ui.akun.MasukViewModel
 import com.example.rona.ui.beranda.BerandaScreen
 import com.example.rona.ui.cek.navigasiCek
 import com.example.rona.ui.component.SegeraHadir
+import com.example.rona.ui.edukasi.ArtikelViewModel
+import com.example.rona.ui.edukasi.DetailArtikelScreen
+import com.example.rona.ui.edukasi.DetailArtikelViewModel
+import com.example.rona.ui.edukasi.EdukasiScreen
+import com.example.rona.ui.edukasi.SemuaTopikScreen
 
 // Dua NavHost dipisah berdasarkan sesi, supaya tombol kembali tidak bisa balik ke layar akun
 @Composable
@@ -93,7 +103,69 @@ private fun NavigasiUtama(nama: String) {
                 SegeraHadir(judul = stringResource(R.string.tab_rawat_diri))
             }
             composable(Rute.EDUKASI) {
-                SegeraHadir(judul = stringResource(R.string.tab_edukasi))
+                val viewModel = it.viewModel<ArtikelViewModel>(ArtikelViewModel.Factory)
+                val uiState by viewModel.uiState.collectAsState()
+                EdukasiScreen(
+                    uiState = uiState,
+                    onCari = viewModel::cari,
+                    onPilihTarget = viewModel::pilihTarget,
+                    onArtikel = { id -> navController.buka(Rute.artikel(id)) },
+                    onLihatSemua = { navController.buka(Rute.SEMUA_TOPIK) },
+                    onMitos = { navController.buka(Rute.MITOS_FAKTA) },
+                    onKuis = { navController.buka(Rute.KUIS) },
+                    onKamus = { navController.buka(Rute.KAMUS) },
+                    onCobaLagi = viewModel::muat
+                )
+            }
+            composable(Rute.SEMUA_TOPIK) {
+                val viewModel = it.viewModel<ArtikelViewModel>(ArtikelViewModel.Factory)
+                val uiState by viewModel.uiState.collectAsState()
+                SemuaTopikScreen(
+                    uiState = uiState,
+                    onCari = viewModel::cari,
+                    onArtikel = { id -> navController.buka(Rute.artikel(id)) },
+                    onCobaLagi = viewModel::muat,
+                    onKembali = { navController.popBackStack() }
+                )
+            }
+            composable(Rute.ARTIKEL) {
+                val id = it.arguments?.getString(Rute.ARTIKEL_ID).orEmpty()
+                val viewModel =
+                    it.viewModel<DetailArtikelViewModel>(DetailArtikelViewModel.factory(id))
+                val uiState by viewModel.uiState.collectAsState()
+                DetailArtikelScreen(
+                    uiState = uiState,
+                    // Panduan Rawat diri belum dibuat, jadi sementara membuka tabnya
+                    onPanduan = { navController.keTab(Tab.RAWAT_DIRI) },
+                    onLanjutan = { tujuan ->
+                        navController.buka(
+                            when (tujuan) {
+                                TujuanLanjutan.CEK_RISIKO -> Rute.CEK_USIA
+                                TujuanLanjutan.BANTUAN -> Rute.BANTUAN
+                            }
+                        )
+                    },
+                    onCobaLagi = viewModel::muat,
+                    onKembali = { navController.popBackStack() }
+                )
+            }
+            composable(Rute.MITOS_FAKTA) {
+                SegeraHadir(
+                    judul = stringResource(R.string.edukasi_mitos),
+                    onKembali = { navController.popBackStack() }
+                )
+            }
+            composable(Rute.KUIS) {
+                SegeraHadir(
+                    judul = stringResource(R.string.edukasi_kuis),
+                    onKembali = { navController.popBackStack() }
+                )
+            }
+            composable(Rute.KAMUS) {
+                SegeraHadir(
+                    judul = stringResource(R.string.edukasi_kamus),
+                    onKembali = { navController.popBackStack() }
+                )
             }
             composable(Rute.PROFIL) {
                 SegeraHadir(judul = stringResource(R.string.tab_profil))
@@ -122,6 +194,12 @@ private fun NavigasiUtama(nama: String) {
         }
     }
 }
+
+// ViewModel mengikuti umur layarnya, jadi hilang saat layar ditutup
+@Composable
+private inline fun <reified VM : ViewModel> NavBackStackEntry.viewModel(
+    factory: ViewModelProvider.Factory,
+): VM = remember(this) { ViewModelProvider(this, factory)[VM::class.java] }
 
 // launchSingleTop: ketukan ganda tidak membuka layar yang sama dua kali
 private fun NavHostController.buka(rute: String) = navigate(rute) { launchSingleTop = true }
