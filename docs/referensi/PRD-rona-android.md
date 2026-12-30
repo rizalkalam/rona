@@ -1,117 +1,92 @@
 # PRD aplikasi Android rona.
 
-24 Desember 2026 · kalma
+24 Desember 2026 · diperbarui 31 Desember 2026 · kalma
 
-Aplikasi Kotlin ini membantu remaja bertanya soal kesehatan reproduksi tanpa malu, lalu mengarahkan kasus berisiko tinggi ke pakar di puskesmas. Tahap ini hanya mengerjakan frontend Android. Semua data memakai data tiruan sampai backend siap.
+Aplikasi Kotlin ini membantu remaja mengecek keluhan kesehatan reproduksi secara privat, lalu mengarahkan mereka ke bacaan, perawatan mandiri, atau tenaga medis. Daftar, masuk, dan keluar memakai backend di `https://rona.uiiruang.my.id`. Fitur akun lainnya memakai data tiruan sampai endpoint-nya siap.
 
-Isi fitur mengikuti dokumen [Fitur rona. setelah diskusi dengan Pak Ian](https://claude.ai/artifact/HzWLg95KCH2fzmftrgWreK). Syarat teknisnya mengikuti Lembar Kerja Proyek Akhir.
+Fitur mengikuti [Figma rona.](https://www.figma.com/design/3C2bUhTPqg9YGh5aLcow9a/rona.?node-id=31-10025) dan diagramnya ada di `DESAIN-SISTEM-rona.md`. Syarat teknisnya mengikuti Lembar Kerja Proyek Akhir.
 
 ## 1. Tujuan dan ruang lingkup
 
-Versi pertama berhasil jika remaja bisa bertanya di chat, menerima jawaban atau rujukan sesuai tingkat risikonya, dan membaca artikel sumber. Semua alur itu harus bisa didemokan tanpa backend.
+Versi pertama berhasil jika remaja bisa memilih keluhan, menjawab pertanyaan, dan menerima hasil dengan langkah yang sesuai tingkat risikonya. Alur itu harus bisa didemokan tanpa internet.
 
 **Masuk versi pertama**
 
 - Masuk, daftar, dan pulihkan kata sandi
-- Chatbot kespro dengan tiga hasil: jawaban, tawaran pakar, atau layar darurat
-- Persetujuan sebelum percakapan dikirim ke pakar, lalu status konsultasinya
-- Daftar dan detail artikel edukasi, tetap terbaca saat offline
-- Kontak darurat dan puskesmas terdekat
-- Hapus percakapan
+- Cek risiko: 10 jalur keluhan, aturan RF01–RF05 dan R01–R27, serta empat tingkat risiko
+- Artikel edukasi dan panduan rawat diri, terbaca saat offline
+- Belajar interaktif di Edukasi: Mitos atau fakta, Kuis singkat, dan Kamus tubuh, juga bisa dipakai offline
+- Tips "Kebiasaan setiap hari" dan panduan berisi langkah praktis di Rawat diri
+- Pengingat dengan notifikasi berjudul netral, dibuka dari tombol lonceng di Beranda
+- Profil: ubah nama panggilan dan email, privasi, bantuan, dan keluar akun
+- Bantuan darurat, cari layanan kesehatan, dan panduan catatan gejala
 
 **Tidak masuk versi pertama**
 
-- Dasbor admin puskesmas dan rumah sakit (berupa web, dikerjakan terpisah)
-- Kuesioner sistem pakar, kuis, checklist, catatan haid, dan pengingat
-- Model bahasa (LLM) di dalam aplikasi. Kalau dipakai, letaknya di server.
+- Chatbot, konsultasi dengan pakar, dan dasbor admin
+- Riwayat hasil cek dan pencatat siklus haid, karena layarnya belum ada
+- Riwayat skor kuis, lencana, dan peringkat
 - Mode gelap, karena desain Figma baru punya mode terang
 
 ## 2. Pengguna aplikasi
 
-| Pengguna | Boleh | Tidak boleh |
-|---|---|---|
-| Tamu | Membaca artikel, membuka kontak darurat | Chat dan konsultasi |
-| Remaja (sudah masuk) | Semua fitur tamu, chat, menyetujui rujukan, melihat status, menghapus percakapan | Melihat data pengguna lain |
-
-Kontak darurat sengaja terbuka untuk tamu, supaya orang yang butuh bantuan tidak terhalang halaman masuk. Pakar dan admin memakai dasbor web.
+Penggunanya remaja 10–19 tahun, sesuai pilihan usia di Figma. Pengguna di luar rentang itu diarahkan ke layanan kesehatan tanpa kuesioner. Dokter atau bidan mengesahkan aturan dan artikel di luar aplikasi.
 
 ## 3. Alur layar
 
-```mermaid
-flowchart TD
-    Beranda -->|Mulai bertanya| Chat
-    Beranda -->|Pilih artikel| Detail[Detail artikel]
-    Edukasi -->|Pilih artikel| Detail
-    Chat -->|Rendah atau sedang: buka sumber| Detail
-    Chat -->|Tinggi| Persetujuan[Persetujuan rujukan]
-    Chat -->|Darurat| Bantuan
-    Persetujuan -->|Setuju| Status[Status konsultasi]
-    Persetujuan -->|Tidak| Chat
-    Chat -->|Belum masuk| Masuk
-    Masuk --> Daftar
-    Masuk --> Pulihkan[Pulihkan kata sandi]
-```
+Urutan utamanya: Beranda → Pilih usia → Pilih jalur → Pilih keluhan → Pertanyaan → Hasil → artikel, layanan kesehatan, atau bantuan darurat. Navigasi bawah berisi Beranda, Edukasi, Rawat diri, dan Profil, sesuai urutan itu.
 
-Navigasi bawah berisi empat tab: Beranda, Chat, Edukasi, dan Bantuan. Desain Figma masih memakai Beranda, Rawat diri, Edukasi, dan Pengingat, jadi navigasinya perlu disesuaikan.
+Pengingat bukan tab. Pengguna membukanya dari tombol lonceng di kanan atas Beranda. Mitos atau fakta, Kuis singkat, dan Kamus tubuh dibuka dari baris "Belajar interaktif" di Edukasi.
+
+Flowchart lengkap ada di `DESAIN-SISTEM-rona.md` bagian 2.
 
 ## 4. Aturan aplikasi
 
-1. Aplikasi tidak menampilkan diagnosis, nama obat, atau dosis.
-2. Setiap jawaban chatbot menampilkan tautan ke artikel sumbernya.
-3. Tingkat risiko ditentukan sumber data (nantinya server), bukan oleh layar. Layar hanya menampilkan hasilnya.
-4. Hasil darurat langsung membuka layar Bantuan yang memuat 119, SAPA 129, dan IGD terdekat.
-5. Percakapan baru dikirim ke pakar setelah pengguna menekan Setuju.
-6. Tombol "Bicara dengan pakar" selalu terlihat di layar chat.
-7. Kontak darurat harus terbaca tanpa internet, tanpa akun, dan tanpa izin lokasi.
-8. Kalau izin lokasi ditolak, pengguna tetap bisa mencari puskesmas dengan mengetik nama daerah.
-9. Teks notifikasi harus netral, misalnya "Ada pembaruan untukmu". Topik kesehatan tidak boleh muncul di layar kunci.
-10. Artikel yang belum disahkan pakar ditandai "Isi contoh".
+1. Hasil selalu ditulis sebagai kemungkinan, bukan diagnosis.
+2. Tanda bahaya diperiksa setiap ada jawaban baru. Kalau terpenuhi, kuesioner berhenti dan hasil darurat langsung tampil.
+3. Nilai jawaban: Ya 1,0, Ragu-ragu 0,5, Tidak tahu 0,2, Tidak atau Lewati 0.
+4. CF aturan = CF pakar × nilai jawaban terkecil dari semua premisnya. Untuk premis yang meminta jawaban "Tidak", jawaban Tidak bernilai 1,0. Ini usulan karena Figma belum menjelaskannya.
+5. CF gabungan = CF1 + CF2 × (1 − CF1). Kondisi ditampilkan jika CF minimal 0,5.
+6. Kalau beberapa kondisi lolos, tingkat risiko tertinggi tampil lebih dulu.
+7. Tingkat risiko naik satu tingkat sesuai kotak "Tingkat dan penyesuaian" di Figma.
+8. Jawaban hanya ada di memori dan hilang setelah pengguna selesai.
+9. Bantuan darurat harus terbaca tanpa internet.
+10. Judul notifikasi harus netral, misalnya "Jadwal kesehatan".
+11. Logika mengikuti tabel Basis aturan, bukan tautan prototipe Figma.
+12. Kartu mitos atau fakta dan soal kuis langsung menampilkan jawaban yang benar, penjelasan, dan sumber jurnalnya. Jawaban yang salah ditulis "Belum tepat", tanpa nada menghakimi.
+13. Edukasi menjelaskan alasan, sedangkan Rawat diri berisi langkah. Panduan dan artikel yang terkait saling menautkan, dan sarannya tidak boleh bertentangan.
+14. Skor kuis hanya ada di memori dan tidak memengaruhi cek risiko.
+15. Isi kartu, soal, dan kamus masih data contoh untuk presentasi. Jurnalnya asli, tetapi dokter atau bidan tetap harus mengesahkan isinya sebelum rilis.
 
 ## 5. Layar dan fitur
 
-| Layar | Route | Isi utama | Selesai jika |
-|---|---|---|---|
-| Beranda (tujuan awal) | `beranda` | Sapaan, tombol mulai bertanya, artikel pilihan, tombol bantuan | Semua tombol membuka layar yang benar |
-| Chat | `chat` | Gelembung pesan, kolom ketik, tautan artikel, tombol pakar | Tiga contoh risiko menghasilkan tiga respons berbeda |
-| Persetujuan rujukan | `rujukan/{sesiId}` | Ringkasan yang akan dikirim, puskesmas tujuan, Setuju atau Tidak | Tidak ada data terkirim sebelum menekan Setuju |
-| Status konsultasi | `konsultasi/{konsultasiId}` | Status, balasan pakar, jam layanan | Kelima status tampil dengan benar |
-| Edukasi | `edukasi` | Cari, saring Semua/Laki-laki/Perempuan, daftar artikel | Artikel "untuk semua" tetap muncul di setiap saringan |
-| Detail artikel | `edukasi/{artikelId}` | Judul, isi, sumber, status pengesahan | ID yang salah menampilkan pesan, bukan crash |
-| Bantuan | `bantuan` | 119, SAPA 129, puskesmas terdekat | Tetap berguna dalam mode pesawat |
-| Masuk | `masuk` | Email dan kata sandi | Kesalahan isian tampil di bawah kolomnya |
-| Daftar | `daftar` | Nama panggilan, email, kata sandi | Kesalahan isian tampil di bawah kolomnya |
-| Pulihkan kata sandi | `pulihkan` | Email dan konfirmasi | Pesannya sama, baik email terdaftar maupun tidak |
-
-Setiap layar yang memuat data wajib punya empat keadaan: memuat, berhasil, kosong, dan gagal dengan tombol Coba lagi. Tabel ini juga bisa disalin ke bagian 7.4 dan 7.5 lembar kerja.
-
-## 6. Struktur data di aplikasi
-
-| Model | Kolom | Sumber |
+| Fitur | Layar | Selesai jika |
 |---|---|---|
-| `Artikel` | id, judul, isi, kategori, target, sumber, status | API, disimpan di Room |
-| `Pesan` | id, sesiId, isi, dibuatPada | API |
-| `Konsultasi` | id, sesiId, faskesId, topik, ringkasan, status | API |
-| `Faskes` | id, nama, jenis, alamat, koordinat, telepon, jamLayanan | API |
-| `Sesi` | token, namaPanggilan | DataStore |
+| Akun | Masuk, Daftar, Privasi, Pulihkan | Kesalahan isian tampil di bawah kolomnya |
+| Beranda | Beranda | Semua tombol membuka layar yang benar |
+| Cek risiko | Usia, Jalur, Keluhan, Pertanyaan, Hasil | Setiap aturan punya minimal satu test yang lolos |
+| Edukasi dan rawat diri | Dua daftar, Semua topik, dan satu detail | Artikel "untuk semua" muncul di setiap saringan |
+| Mitos atau fakta | Kartu, jawaban, Selesai | Lima kartu bisa dijawab, dan setiap jawaban menampilkan penjelasan serta sumber |
+| Kuis singkat | Soal, jawaban, Selesai | Skor akhir sesuai jawaban pengguna dan hilang setelah kuis ditutup |
+| Kamus tubuh | Daftar istilah, detail istilah | Setiap istilah punya detail dan terbuka dalam mode pesawat |
+| Profil | Profil, Ubah profil, Keluar akun | Nama baru tampil di Beranda, dan keluar akun menghapus sesi |
+| Pengingat | Daftar, Atur, Tersimpan | Notifikasi muncul walau aplikasi ditutup |
+| Tindak lanjut | Bantuan, Layanan, Catatan gejala | Bantuan tetap terbaca dalam mode pesawat |
 
-- `TingkatRisiko`: RENDAH, SEDANG, TINGGI, DARURAT
-- `StatusKonsultasi`: MENUNGGU, DITUGASKAN, DIBALAS, SELESAI, DIRUJUK_RS
-- Hanya artikel yang disimpan di Room. Percakapan tidak disimpan di HP, karena HP remaja sering dipinjam atau dilihat orang lain.
+Daftar route lengkap ada di `DESAIN-SISTEM-rona.md` bagian 2. Setiap layar yang memuat data wajib punya keadaan memuat, berhasil, kosong, dan gagal.
 
-**Endpoint yang dipakai nanti**
+## 6. Struktur data
 
-| Kebutuhan | Endpoint | Status |
-|---|---|---|
-| Akun | `POST /auth/...` | Ada di rancangan backend |
-| Kirim pesan | `POST /chat/{sesi}/pesan` | Ada |
-| Setujui rujukan | `POST /konsultasi` | Ada |
-| Artikel | `GET /artikel` | Ada |
-| Hapus percakapan | `DELETE /chat/{sesi}` | Ada |
-| Membuat sesi chat | misalnya `POST /chat` | **Belum ada** |
-| Status dan balasan pakar | misalnya `GET /konsultasi/{id}` | **Belum ada** |
-| Daftar faskes | misalnya `GET /faskes` | **Belum ada** |
+ERD dan penjelasannya ada di `DESAIN-SISTEM-rona.md` bagian 4.
 
-Tiga endpoint terakhir perlu disampaikan ke tim backend.
+| Tempat | Isi |
+|---|---|
+| Room di HP | jalur, gejala, pertanyaan, aturan, premis, kondisi, artikel, kartu mitos atau fakta, soal dan pilihan kuis, istilah kamus, sumber jurnal, pengingat |
+| DataStore di HP | token, nama panggilan, dan email |
+| Server | akun dan pemulihan kata sandi |
+| Memori saja | usia, jawaban, hasil cek, serta jawaban dan skor kuis |
+
+Rancangan backend tanggal 21 Desember menghitung cek risiko dan menyimpan pengingat di server. Di sini keduanya dipindah ke HP, supaya jawaban sensitif tidak keluar dari HP dan cek tetap jalan saat offline. Backend sekarang menyediakan daftar, masuk, dan keluar di `https://rona.uiiruang.my.id/api/v1/`. Cara menyambungkannya ada di `Api.md`.
 
 ## 7. Teknologi dan arsitektur
 
@@ -121,7 +96,7 @@ Tiga endpoint terakhir perlu disampaikan ke tim backend.
 | Arsitektur | MVVM, StateFlow, data satu arah | Diwajibkan lembar kerja |
 | Navigasi | Navigation Compose | Diwajibkan lembar kerja |
 | Data | Repository, Retrofit, Room, DataStore | Data tiruan bisa diganti tanpa mengubah layar |
-| Tugas latar | WorkManager dan notifikasi | Memeriksa balasan pakar secara berkala |
+| Tugas latar | WorkManager dan notifikasi | Mengirim pengingat pada waktunya |
 | Modul | Satu modul `app`, dipisah per folder fitur | Cukup untuk tim kecil dan lebih mudah dirawat |
 | Versi library | Satu file `gradle/libs.versions.toml` | Semua anggota memakai versi yang sama |
 | Minimum Android | Android 8.0 (API 26) | Usulan awal, bisa diubah |
@@ -132,13 +107,15 @@ app/src/main/java/com/rona/app/
 ├── di/              AppContainer: memilih repository tiruan atau asli
 ├── navigation/      Rute, NavHost, navigasi bawah
 ├── core/ui/         tema dan komponen bersama
+├── domain/          MesinInferensi, AturanPakar, HasilCek
 ├── data/
-│   ├── model/       Artikel, Pesan, Konsultasi, Faskes
+│   ├── model/       Artikel, KartuMitos, SoalKuis, Istilah, Pertanyaan, Kondisi, Pengingat
 │   ├── repository/  interface dan implementasinya
 │   ├── local/       Room, DataStore
 │   └── remote/      Retrofit
 └── feature/
-    ├── beranda/  chat/  rujukan/  edukasi/  bantuan/  akun/
+    ├── beranda/  cekrisiko/  artikel/  belajar/
+    └── pengingat/  tindaklanjut/  akun/  profil/
 ```
 
 Alur datanya selalu sama: **Screen → ViewModel → Repository → sumber data**. Setiap folder fitur berisi `XxxScreen.kt` dan `XxxViewModel.kt`. Tampilan tidak boleh memanggil Retrofit atau Room langsung.
@@ -157,35 +134,27 @@ Alur datanya selalu sama: **Screen → ViewModel → Repository → sumber data*
 
 ## 8. Pemenuhan lembar kerja
 
-**OOP (bagian 2.1)**
-
-| Konsep | Rencana class | Alasan |
-|---|---|---|
-| Interface | `ArtikelRepository` | ViewModel tidak bergantung pada asal data |
-| Implementasi 1 | `FakeArtikelRepository` | Layar bisa dikerjakan sebelum backend siap |
-| Implementasi 2 | `OfflineFirstArtikelRepository` | Mengambil dari API dan menyimpannya di Room |
-| Inheritance | `sealed class Pesan` menjadi `PesanRemaja`, `PesanBot`, `PesanPakar` | Kolomnya sama, tetapi hanya pesan bot yang punya artikel dan tingkat risiko |
-| Enkapsulasi | `_uiState` private, `uiState` publik | Hanya ViewModel yang boleh mengubah state |
-| Null safety | `ambilById(id): Artikel?` | Artikel yang tidak ada ditangani tanpa `!!` |
+Tabel OOP untuk bagian 2.1 ada di `DESAIN-SISTEM-rona.md` bagian 3.
 
 **Topik yang mudah terlewat (bagian 2.2)**
 
 | Topik | Dipakai di |
 |---|---|
-| Room dan offline-first | Artikel edukasi |
-| DataStore | Sesi masuk dan status perkenalan aplikasi |
+| Room dan offline-first | Basis aturan, artikel, kuis, kamus, dan pengingat |
+| Retrofit | Akun |
+| DataStore | Sesi masuk |
 | Fitur perangkat dan permission | Lokasi, untuk puskesmas terdekat |
-| WorkManager dan notifikasi | Balasan pakar |
-| Pengujian otomatis | `ChatViewModel` dan `EdukasiViewModel` |
-| Animasi Compose | Indikator chatbot sedang mengetik |
+| WorkManager dan notifikasi | Pengingat |
+| Pengujian otomatis | `MesinInferensi`, `CekRisikoViewModel`, dan skor kuis di `BelajarViewModel` |
+| Animasi Compose | Perpindahan pertanyaan, bilah keyakinan, dan kartu mitos atau fakta |
 
 **Permission (bagian 9)**
 
 | Permission | Alasan |
 |---|---|
-| `INTERNET` | Mengambil data dari server |
+| `INTERNET` | Masuk, daftar, dan ubah profil |
 | `ACCESS_COARSE_LOCATION` | Mencari puskesmas terdekat, cukup lokasi perkiraan |
-| `POST_NOTIFICATIONS` | Memberi tahu ada balasan pakar (Android 13 ke atas) |
+| `POST_NOTIFICATIONS` | Menampilkan pengingat (Android 13 ke atas) |
 
 Tombol 119 dan SAPA 129 membuka aplikasi telepon dengan nomor terisi, jadi tidak butuh izin panggilan.
 
@@ -196,17 +165,17 @@ Pembagian kerja dibuat per fitur, bukan per lapisan. Dengan begitu, setiap orang
 | Anggota | Tanggung jawab | Folder utama |
 |---|---|---|
 | 1 | Fondasi: tema, navigasi, komponen bersama, Beranda, review PR | `core`, `navigation`, `di`, `beranda` |
-| 2 | Chat dan aturan tampilan tiap risiko | `feature/chat` |
-| 3 | Rujukan, status konsultasi, notifikasi | `feature/rujukan` |
-| 4 | Edukasi, Room, offline-first | `feature/edukasi`, `data/local` |
-| 5 | Akun, Bantuan, lokasi, DataStore | `feature/akun`, `feature/bantuan` |
+| 2 | Mesin inferensi, data aturan, dan test-nya | `domain`, data aturan di `data/local` |
+| 3 | Layar cek risiko dan hasil | `feature/cekrisiko` |
+| 4 | Edukasi, belajar interaktif, rawat diri, dan database Room | `feature/artikel`, `feature/belajar`, `data/local` |
+| 5 | Akun, profil, pengingat, bantuan, dan lokasi | `feature/akun`, `feature/profil`, `feature/pengingat`, `feature/tindaklanjut` |
 
 Pengujian dan dokumentasi ditulis oleh pemilik fiturnya. Kalau anggota kurang dari lima, gabungkan nomor 1 dan 5.
 
 **Aturan Git**
 
 1. Branch `main` harus selalu bisa dijalankan. Tidak ada yang push langsung ke `main`.
-2. Satu tugas memakai satu branch, misalnya `fitur/chat-gelembung` atau `perbaikan/filter-artikel`.
+2. Satu tugas memakai satu branch, misalnya `fitur/layar-pertanyaan` atau `perbaikan/filter-artikel`.
 3. Buat pull request kecil, idealnya selesai dalam satu atau dua hari.
 4. Setiap PR butuh satu persetujuan anggota lain dan hasil build yang berhasil.
 5. PR yang mengubah tampilan wajib menyertakan tangkapan layar.
@@ -221,7 +190,7 @@ git pull
 git switch -c fitur/nama-tugas
 # kerjakan, lalu jalankan aplikasinya
 git add .
-git commit -m "Tambah gelembung pesan di chat"
+git commit -m "Tambah layar pertanyaan"
 git push -u origin fitur/nama-tugas
 # buka pull request di GitHub
 ```
@@ -235,9 +204,9 @@ git push -u origin fitur/nama-tugas
 
 ## 10. Privasi dan keamanan
 
-- Isi percakapan tidak boleh muncul di log, notifikasi, atau laporan error.
+- Jawaban dan hasil cek tidak boleh muncul di log, notifikasi, atau laporan error.
 - Cadangan otomatis Android dimatikan (`allowBackup="false"`).
-- Layar chat dan konsultasi disembunyikan dari daftar aplikasi terakhir dan tangkapan layar.
+- Layar pertanyaan dan hasil disembunyikan dari daftar aplikasi terakhir dan tangkapan layar.
 - Token masuk disimpan terenkripsi, dan semua koneksi memakai HTTPS.
 - Data contoh tidak boleh memakai nama atau cerita orang sungguhan.
 
@@ -249,11 +218,11 @@ Fondasi dikerjakan satu orang sampai masuk `main`, baru anggota lain mulai. Kala
 2. Buat proyek Android kosong, struktur folder, tema, navigasi, dan pemeriksaan build otomatis.
 3. Buat satu fitur contoh sampai selesai, yaitu Edukasi dengan data tiruan. Fitur lain meniru polanya.
 4. Semua anggota clone, menjalankan aplikasi, dan mencoba satu PR kecil.
-5. Kerjakan Chat, Rujukan, Akun, dan Bantuan secara paralel dengan data tiruan.
+5. Kerjakan mesin inferensi, layar cek risiko, belajar interaktif, akun, profil, dan pengingat secara paralel dengan data tiruan.
 6. Tambahkan Room, DataStore, lokasi, dan notifikasi.
-7. Sambungkan Retrofit saat backend siap.
+7. Sambungkan daftar, masuk, dan keluar ke backend lewat Retrofit, sesuai `Api.md`.
 8. Lengkapi pengujian, animasi, dan aksesibilitas.
-9. Uji alur lengkap untuk tiga tingkat risiko, lalu isi lembar kerja dari kode akhir.
+9. Uji alur lengkap untuk empat tingkat risiko, lalu isi lembar kerja dari kode akhir.
 
 Kalau waktunya mepet, tahap 7 bisa dilewati. Lembar kerja membolehkan data lokal atau tiruan asalkan alasannya jelas.
 
@@ -261,14 +230,17 @@ Kalau waktunya mepet, tahap 7 bisa dilewati. Lembar kerja membolehkan data lokal
 
 Dibutuhkan sebelum tahap 2:
 
+- [ ] Persetujuan Pak Ian untuk tetap memakai kuesioner sistem pakar, bukan chatbot
 - [ ] Nama package. Usulan: `com.rona.app`
 - [ ] Pemilik repository GitHub
 - [ ] Nama anggota untuk tiap tanggung jawab
 
 Bisa menyusul:
 
-- [ ] Rentang usia: 13–19 tahun, atau termasuk 10–12 tahun seperti di Figma
-- [ ] Jawaban Pak Ian tentang boleh tidaknya memakai LLM
-- [ ] Dokter atau bidan yang mengesahkan artikel dan daftar risiko
-- [ ] Desain Figma untuk chat, persetujuan rujukan, dan status konsultasi
+- [ ] Dokter atau bidan yang mengesahkan artikel, daftar risiko, serta isi kuis dan kamus
+- [ ] Perbaikan Figma di `DESAIN-SISTEM-rona.md` bagian 6
 - [ ] Tanggal expo dan batas pengumpulan
+
+## 13. Sumber isi interaktif
+
+Ide Mitos atau fakta diambil dari [Healthy Teens](https://apps.apple.com/us/app/-/id6453942069). Ide ensiklopedia, kuis, dan tips offline diambil dari [Oky Indonesia](https://unair.ac.id/inovasi-digital-edukasi-menstruasi-studi-implementasi-aplikasi-oky-di-smpn-30-surabaya/). Isinya ditulis sendiri dari 10 jurnal, dan daftarnya ada di `DESAIN-SISTEM-rona.md` bagian 7.

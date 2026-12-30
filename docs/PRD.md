@@ -4,11 +4,11 @@ Aplikasi Android yang membantu remaja mengecek risiko keluhan kesehatan reproduk
 
 **Acuan utama: [Figma rona.](https://www.figma.com/design/3C2bUhTPqg9YGh5aLcow9a/rona.?node-id=31-10025)** Kalau dokumen ini atau dokumen lama berbeda dengan Figma, ikuti Figma.
 
-Dokumen lain: [Architecture](Architecture.md) · [Design](Design.md) · [Rule](Rule.md) · [Phases](Phases.md) · [Memory](Memory.md)
+Dokumen lain: [Architecture](Architecture.md) · [Design](Design.md) · [Api](Api.md) · [Rule](Rule.md) · [Phases](Phases.md) · [Memory](Memory.md)
 
 ## Tujuan versi pertama
 
-Remaja bisa memilih keluhan, menjawab pertanyaan, menerima hasil sesuai tingkat risiko, lalu tahu langkah berikutnya. Semua alur bisa didemokan tanpa backend (data tiruan).
+Remaja bisa memilih keluhan, menjawab pertanyaan, menerima hasil sesuai tingkat risiko, lalu tahu langkah berikutnya. Cek risiko, edukasi, dan bantuan berjalan tanpa internet. Daftar, masuk, dan keluar memakai backend di `https://rona.uiiruang.my.id`.
 
 ## Fitur
 
@@ -39,17 +39,25 @@ Edukasi menjelaskan alasan, sedangkan panduan Rawat diri berisi langkah praktis.
 
 ## Belum masuk versi pertama
 
-- **Chatbot.** Dikembangkan nanti, mungkin paralel, setelah ada instruksi. Rancangan awalnya ada di [PRD-rona-android.md](referensi/PRD-rona-android.md).
+- **Chatbot.** Dikembangkan nanti, mungkin paralel, setelah ada instruksi. Rancangan awalnya ada di versi lama `referensi/PRD-rona-android.md` (lihat riwayat Git).
 - Dasbor admin atau pakar (web, terpisah).
 - Mode gelap, karena Figma hanya punya mode terang.
 - Riwayat skor kuis, lencana, dan peringkat.
+
+## Backend
+
+| Fitur | Sumber data |
+|---|---|
+| Daftar, masuk, keluar | Server, lihat [Api](Api.md) |
+| Profil dan pulihkan kata sandi | Data tiruan sampai endpoint-nya siap |
+| Cek risiko, edukasi, rawat diri, kuis, kamus, pengingat | HP saja |
 
 ## Aturan produk
 
 1. Hasil cek ditulis sebagai **kemungkinan**, bukan diagnosis.
 2. Aplikasi tidak menampilkan nama obat atau dosis.
 3. Kontak darurat terbaca tanpa internet, tanpa akun, dan tanpa izin lokasi.
-4. Jawaban dan hasil cek **tidak disimpan**.
+4. Jawaban dan hasil cek **tidak disimpan** dan tidak dikirim ke server.
 5. Teks notifikasi netral. Topik kesehatan tidak boleh muncul di layar kunci.
 6. Konten yang belum disahkan dokter atau bidan ditandai sebagai contoh.
 7. Logika hasil mengikuti tabel basis aturan, bukan tautan prototipe Figma.

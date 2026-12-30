@@ -2,11 +2,13 @@
 
 Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting. Jangan isi data pribadi atau rahasia.
 
-## Kondisi terakhir (30 Desember 2026)
+## Kondisi terakhir (31 Desember 2026)
 
+- Backend online di `https://rona.uiiruang.my.id` dengan daftar, masuk, dan keluar. Aplikasi sudah tersambung di branch `fitur/sambung-backend`: sesi di DataStore dengan token terenkripsi, `allowBackup="false"`, tombol Keluar sementara di tab Profil. Daftar, masuk, keluar, salah sandi, dan sesi setelah aplikasi ditutup sudah dicoba di HP. Email ganda dan mode pesawat belum.
+- Profil, lupa kata sandi, hapus akun, dan konten belum tersedia di server.
 - Selesai: tema, struktur folder, splash screen, Beranda, Masuk, Buat akun (PR #1, #3, #4, #5 sudah di `main`).
 - Navigasi Fase 1 (Navigation Compose 2.10.2). Tab sudah Beranda, Edukasi, Rawat diri, Profil. Lonceng membuka Pengingat. Beranda mengikuti Figma 29 Des. Diuji di HP OPPO CPH2113. Sudah di `main` lewat PR #6.
-- Komponen bersama `BilahJudul` dan `KartuBaris` di branch `fitur/komponen-bersama`.
+- Komponen bersama `BilahJudul` dan `KartuBaris` sudah di `main` lewat PR #7.
 - Cek risiko: lima layar di `ui/cek`, perhitungan di `data/pakar`, isi contoh di `data/repository/contoh`. Sudah di `main` lewat PR #8.
 - Artikel edukasi (daftar, saring, cari, semua topik, detail), 14 artikel tiruan dari Figma. Belum dijalankan di HP.
 - Mitos atau fakta, Kuis, dan Kamus sudah punya rute, isinya masih "Segera hadir". Tombol "Lihat panduannya" sementara membuka tab Rawat diri.
@@ -23,6 +25,8 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 | 26 Des 2026 | Semua tampilan di `ui/`, data di `data/` | Lebih mudah dipahami |
 | 26 Des 2026 | API nanti memakai Retrofit | |
 | 26 Des 2026 | Splash digambar di Compose | Tampilan sama di semua versi Android |
+| 30 Des 2026 | Backend Laravel di home server, `https://rona.uiiruang.my.id/api/v1/` | Akun memakai server sungguhan |
+| 30 Des 2026 | Cek risiko dan pengingat tetap di HP | Data sensitif tidak keluar dari HP |
 | 29 Des 2026 | MVP dikerjakan dulu: cek risiko, bantuan darurat, cari layanan, catatan gejala, edukasi, rawat diri. Pengingat dan pulihkan sandi ditunda | Fokus ke alur yang bisa didemokan |
 | 29 Des 2026 | Tab Pengingat diganti Profil, dan Edukasi diletakkan sebelum Rawat diri | Permintaan desain terbaru |
 | 29 Des 2026 | Mitos atau fakta, kuis, dan kamus ditambahkan di Edukasi | Terinspirasi Healthy Teens dan Oky Indonesia |
@@ -43,4 +47,5 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 - Skor "4 dari 5 tepat" di layar 159 hanya contoh. Aplikasi harus menghitungnya.
 - Kamus di Figma berisi tujuh istilah, tetapi baru dua yang punya detail (161, 162).
 - Figma belum punya tombol hapus pengingat. Keluar akun sudah ada di layar 24.
-- `allowBackup` di manifest masih `true`.
+- Alamat API harus diakhiri garis miring, dan path di `AkunApi` tidak diawali garis miring.
+- Jawaban 401 pada permintaan bertoken belum menghapus sesi. Perlu dibuat saat endpoint profil dipakai.

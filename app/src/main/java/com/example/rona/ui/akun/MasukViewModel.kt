@@ -6,9 +6,9 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.rona.R
+import com.example.rona.data.remote.HasilApi
 import com.example.rona.data.repository.AkunRepository
 import com.example.rona.di.PenyediaRepository
-import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -48,11 +48,11 @@ class MasukViewModel(private val akunRepository: AkunRepository) : ViewModel() {
 
         _uiState.update { it.copy(memuat = true) }
         viewModelScope.launch {
-            val gagal = try {
-                if (akunRepository.masuk(email, isian.kataSandi)) null
-                else R.string.masuk_salah
-            } catch (_: IOException) {
-                R.string.masuk_gagal
+            val gagal = when (val hasil = akunRepository.masuk(email, isian.kataSandi)) {
+                is HasilApi.Berhasil -> null
+                is HasilApi.Gagal -> hasil.pesan
+                // Isian sudah diperiksa di HP, jadi server hanya menolak kalau isinya tidak cocok
+                is HasilApi.IsianSalah -> R.string.masuk_salah
             }
             // Setelah berhasil, isian dikosongkan supaya kata sandi tidak tertinggal di memori
             _uiState.update {

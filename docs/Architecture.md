@@ -55,7 +55,7 @@ Mitos atau fakta, kuis, dan kamus memakai `BelajarViewModel` dan `BelajarReposit
 
 ## API (Retrofit)
 
-Belum dipasang. Ditambahkan saat backend siap: interface API di `data/remote/`, implementasi repository baru di `data/repository/`, lalu diganti di `di/`. Layar dan ViewModel tidak berubah.
+Dipakai untuk daftar, masuk, dan keluar, lihat [Api.md](Api.md). Polanya: interface API di `data/remote/`, implementasi repository di `data/repository/`, lalu dipilih di `di/`. Sesi disimpan di `data/local/`.
 
 ## Versi
 

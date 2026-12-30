@@ -22,19 +22,18 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.rona.data.model.Sesi
 import com.example.rona.ui.component.KolomKataSandi
 import com.example.rona.ui.component.KolomTeks
 import com.example.rona.ui.component.LogoRona
@@ -45,18 +44,10 @@ import com.example.rona.ui.theme.RonaTheme
 @Composable
 fun DaftarRoute(
     viewModel: DaftarViewModel,
-    onDaftarBerhasil: (Sesi) -> Unit,
     onKeMasuk: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsState()
-
-    LaunchedEffect(uiState.sesiBerhasil) {
-        uiState.sesiBerhasil?.let { sesi ->
-            onDaftarBerhasil(sesi)
-            viewModel.selesaiNavigasi()
-        }
-    }
 
     DaftarScreen(
         uiState = uiState,
@@ -224,7 +215,7 @@ fun DaftarScreen(
         if (uiState.pesanKesalahan != null) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = uiState.pesanKesalahan,
+                text = stringResource(uiState.pesanKesalahan),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error
             )

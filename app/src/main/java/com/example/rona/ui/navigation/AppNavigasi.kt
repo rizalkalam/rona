@@ -1,5 +1,6 @@
 package com.example.rona.ui.navigation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -7,8 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavBackStackEntry
@@ -27,16 +31,21 @@ import com.example.rona.ui.akun.MasukViewModel
 import com.example.rona.ui.beranda.BerandaScreen
 import com.example.rona.ui.cek.navigasiCek
 import com.example.rona.ui.component.SegeraHadir
+import com.example.rona.ui.component.TombolUtama
 import com.example.rona.ui.edukasi.ArtikelViewModel
 import com.example.rona.ui.edukasi.DetailArtikelScreen
 import com.example.rona.ui.edukasi.DetailArtikelViewModel
 import com.example.rona.ui.edukasi.EdukasiScreen
 import com.example.rona.ui.edukasi.SemuaTopikScreen
+import kotlinx.coroutines.launch
 
 // Dua NavHost dipisah berdasarkan sesi, supaya tombol kembali tidak bisa balik ke layar akun
 @Composable
 fun AppNavigasi(masukViewModel: MasukViewModel, daftarViewModel: DaftarViewModel) {
+    val siap by PenyediaRepository.akun.siap.collectAsState()
     val sesi by PenyediaRepository.akun.sesi.collectAsState()
+    // Ditahan sampai sesi tersimpan terbaca, supaya layar Masuk tidak berkedip
+    if (!siap) return
     val sesiAktif = sesi
     if (sesiAktif == null) NavigasiAkun(masukViewModel, daftarViewModel)
     else NavigasiUtama(nama = sesiAktif.namaPanggilan)
@@ -59,8 +68,6 @@ private fun NavigasiAkun(masukViewModel: MasukViewModel, daftarViewModel: Daftar
         composable(Rute.DAFTAR) {
             DaftarRoute(
                 viewModel = daftarViewModel,
-                // Layar berpindah sendiri karena sesi sudah terisi
-                onDaftarBerhasil = {},
                 onKeMasuk = { navController.popBackStack(Rute.MASUK, inclusive = false) }
             )
         }
@@ -168,7 +175,15 @@ private fun NavigasiUtama(nama: String) {
                 )
             }
             composable(Rute.PROFIL) {
-                SegeraHadir(judul = stringResource(R.string.tab_profil))
+                val scope = rememberCoroutineScope()
+                Box(Modifier.fillMaxSize()) {
+                    SegeraHadir(judul = stringResource(R.string.tab_profil))
+                    TombolUtama(
+                        teks = stringResource(R.string.akun_keluar),
+                        onClick = { scope.launch { PenyediaRepository.akun.keluar() } },
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(22.dp)
+                    )
+                }
             }
             composable(Rute.PENGINGAT) {
                 SegeraHadir(

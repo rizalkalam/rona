@@ -1,10 +1,10 @@
 package com.example.rona.data.repository
 
+import com.example.rona.R
+import com.example.rona.data.remote.HasilApi
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FakeAkunRepositoryTest {
@@ -12,19 +12,22 @@ class FakeAkunRepositoryTest {
 
     @Test
     fun akunTerdaftarBisaMasuk() = runBlocking {
-        assertTrue(repository.masuk("contoh@rona.test", "contoh123"))
+        repository.masuk("contoh@rona.test", "contoh123")
         assertEquals("Ais", repository.sesi.value?.namaPanggilan)
     }
 
     @Test
     fun akunTidakTerdaftarDitolak() = runBlocking {
-        assertFalse(repository.masuk("lain@rona.test", "contoh123"))
+        assertEquals(
+            HasilApi.Gagal(R.string.masuk_salah),
+            repository.masuk("lain@rona.test", "contoh123")
+        )
         assertNull(repository.sesi.value)
     }
 
     @Test
     fun kataSandiSalahDitolak() = runBlocking {
-        assertFalse(repository.masuk("contoh@rona.test", "salah"))
+        repository.masuk("contoh@rona.test", "salah")
         assertNull(repository.sesi.value)
     }
 }

@@ -31,12 +31,13 @@ Di PowerShell pakai `.\gradlew.bat`.
 |---|---|
 | [PRD.md](docs/PRD.md) | Fitur dan aturan produk |
 | [Architecture.md](docs/Architecture.md) | MVVM, struktur folder, versi |
+| [Api.md](docs/Api.md) | Sambungan ke backend |
 | [Design.md](docs/Design.md) | Warna, font, komponen, cara menerapkan Figma |
 | [Rule.md](docs/Rule.md) | Aturan kode, Git, privasi, AI |
 | [Phases.md](docs/Phases.md) | Tahap dan pembagian tugas |
 | [Memory.md](docs/Memory.md) | Kondisi terakhir dan keputusan |
 | [DESAIN-SISTEM-rona.md](docs/referensi/DESAIN-SISTEM-rona.md) | Diagram dan rute untuk lembar kerja |
-| [PRD-rona-android.md](docs/referensi/PRD-rona-android.md) | PRD lama, rujukan untuk chatbot nanti |
+| [PRD-rona-android.md](docs/referensi/PRD-rona-android.md) | PRD lengkap aplikasi Android |
 
 Desain: [Figma rona.](https://www.figma.com/design/3C2bUhTPqg9YGh5aLcow9a/rona.?node-id=31-10025)
 
