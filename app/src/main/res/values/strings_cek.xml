@@ -1,0 +1,80 @@
+<resources>
+    <string name="cek_bilah">Cek risiko</string>
+    <string name="cek_laki">Laki-laki</string>
+    <string name="cek_perempuan">Perempuan</string>
+    <string name="cek_semua">Semua</string>
+    <string name="cek_gagal">Pertanyaan belum bisa dimuat.</string>
+    <string name="cek_kosong">Belum ada pertanyaan untuk pilihan ini.</string>
+    <string name="cek_coba_lagi">Coba lagi</string>
+    <string name="cek_panduan_bantuan">Panduan bantuan darurat</string>
+    <string name="cek_lihat_bantuan">Lihat panduan bantuan darurat</string>
+
+    <string name="cek_usia_label">PROFIL · 1 DARI 2</string>
+    <string name="cek_usia_judul">Berapa usiamu?</string>
+    <string name="cek_usia_ket">Pilih kelompok usia. Kamu tidak perlu memasukkan tanggal lahir.</string>
+    <string name="cek_usia_10_12">10–12 tahun</string>
+    <string name="cek_usia_13_15">13–15 tahun</string>
+    <string name="cek_usia_16_19">16–19 tahun</string>
+    <string name="cek_usia_luar">Di luar rentang ini</string>
+    <string name="cek_usia_catatan">Cek ini memberi panduan awal, bukan diagnosis. Kondisi darurat tidak perlu menunggu hasil cek.</string>
+
+    <string name="cek_jalur_label">PROFIL · 2 DARI 2</string>
+    <string name="cek_jalur_judul">Pilih jalur pertanyaan</string>
+    <string name="cek_jalur_ket">Pilih jalur yang paling sesuai dengan bagian tubuh atau keluhanmu.</string>
+    <string name="cek_jalur_usia">Usia %1$s</string>
+    <string name="cek_jalur_usia_kosong">Usia belum dipilih</string>
+    <string name="cek_laki_ket">Keluhan pada penis atau buah zakar (testis).</string>
+    <string name="cek_perempuan_ket">Keluhan pada vulva, vagina, panggul, atau menstruasi.</string>
+    <string name="cek_tidak_yakin">Tidak yakin atau tidak ingin menjawab</string>
+    <string name="cek_tidak_yakin_ket">Lihat cara mencari bantuan tanpa memilih jalur.</string>
+    <string name="cek_jalur_catatan">Kuesioner ini hanya mencakup beberapa contoh keluhan dan tidak menentukan identitas gender.</string>
+
+    <string name="cek_keluhan_label_laki">LAKI-LAKI · LANGKAH 3 DARI 3</string>
+    <string name="cek_keluhan_label_perempuan">PEREMPUAN · LANGKAH 3 DARI 3</string>
+    <string name="cek_keluhan_judul">Apa yang kamu rasakan?</string>
+    <string name="cek_keluhan_ket">Pilih satu keluhan utama. Pertanyaan berikutnya akan menyesuaikan pilihanmu.</string>
+    <string name="cek_keluhan_catatan">Pertanyaan yang berhubungan dengan kehidupan seksual selalu bisa dilewati. Jawabanmu hanya tersimpan di HP-mu.</string>
+
+    <string name="cek_nomor">PERTANYAAN %1$d DARI %2$d</string>
+    <string name="cek_nomor_bahaya">TANDA BAHAYA · PERTANYAAN %1$d DARI %2$d</string>
+    <string name="cek_ya">Ya</string>
+    <string name="cek_tidak">Tidak</string>
+    <string name="cek_ragu">Ragu-ragu</string>
+    <string name="cek_tidak_tahu">Tidak tahu</string>
+    <string name="cek_lewati">Lewati pertanyaan ini</string>
+    <string name="cek_dilewati">Dilewati</string>
+    <string name="cek_catatan_umum">Kalau kamu merasa dalam keadaan darurat, jangan menunggu hasil. Cari bantuan sekarang.</string>
+    <string name="cek_catatan_bahaya">Kalau jawabanmu “Ya”, pertanyaan dihentikan dan kamu langsung diarahkan ke bantuan darurat.</string>
+    <string name="cek_catatan_sensitif">Kenapa ditanyakan? Jawaban ini membantu menilai risiko infeksi menular seksual (IMS). Jawabanmu tidak dikirim ke mana pun.</string>
+
+    <string name="hasil_bilah">Hasil cek risiko</string>
+    <string name="tingkat_rendah">TINGKAT RENDAH · KEMUNGKINAN NORMAL</string>
+    <string name="tingkat_sedang">TINGKAT SEDANG · PERLU DIPANTAU</string>
+    <string name="tingkat_tinggi">TINGKAT TINGGI · PERLU DIPERIKSA</string>
+    <string name="tingkat_darurat">DARURAT · CARI BANTUAN SEKARANG</string>
+    <string name="tingkat_rendah_pendek">Tingkat rendah</string>
+    <string name="tingkat_sedang_pendek">Tingkat sedang</string>
+    <string name="tingkat_tinggi_pendek">Tingkat tinggi</string>
+    <string name="tingkat_darurat_pendek">Darurat</string>
+    <string name="hasil_keyakinan">Keyakinan sistem: %1$d%% (CF %2$s)</string>
+    <string name="hasil_alasan">Kenapa hasil ini muncul?</string>
+    <string name="hasil_alasan_baris">%1$s: %2$s</string>
+    <string name="hasil_yang_bisa_dilakukan">Yang bisa kamu lakukan</string>
+    <string name="hasil_langkah">Langkah berikutnya</string>
+    <string name="hasil_igd">Segera ke IGD atau dokter jika</string>
+    <string name="hasil_lakukan_sekarang">Lakukan sekarang</string>
+    <string name="hasil_kemungkinan_lain">Kemungkinan lain</string>
+    <string name="hasil_sumber">Sumber: %1$s\nIsi contoh, belum disahkan dokter atau bidan. Hasil ini panduan awal, bukan diagnosis.</string>
+    <string name="hasil_kurang_label">INFORMASI BELUM CUKUP</string>
+    <string name="hasil_kurang_judul">Belum bisa menentukan hasil</string>
+    <string name="hasil_kurang_ket">Kamu tetap bisa mencari bantuan tanpa menjawab semua pertanyaan.</string>
+    <string name="hasil_tidak_label">CEK TERBATAS</string>
+    <string name="hasil_tidak_judul">Tidak ada tanda yang terjawab “Ya”</string>
+    <string name="hasil_tidak_ket">Jawabanmu tidak menunjukkan tanda yang ditanyakan. Ini tidak berarti semua masalah kesehatan bisa disingkirkan.</string>
+    <string name="hasil_keluhan_masih_ada">Kalau keluhan masih ada</string>
+    <string name="hasil_keluhan_masih_ada_ket">Bicarakan dengan orang dewasa tepercaya dan hubungi klinik atau puskesmas jika keluhan menetap, memburuk, atau membuatmu khawatir.</string>
+    <string name="hasil_ke_beranda">Kembali ke beranda</string>
+    <string name="hasil_catatan">Kuesioner ini tidak menggantikan pemeriksaan tenaga medis.</string>
+    <string name="hasil_cek_keluhan">Cek keluhan yang kamu rasakan</string>
+    <string name="hasil_cek_keluhan_ket">Kamu menjawab “Ya” untuk keluhan saat ini.</string>
+</resources>

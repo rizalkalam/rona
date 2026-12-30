@@ -25,6 +25,7 @@ import com.example.rona.ui.akun.DaftarViewModel
 import com.example.rona.ui.akun.MasukScreen
 import com.example.rona.ui.akun.MasukViewModel
 import com.example.rona.ui.beranda.BerandaScreen
+import com.example.rona.ui.cek.navigasiCek
 import com.example.rona.ui.component.SegeraHadir
 import com.example.rona.ui.edukasi.ArtikelViewModel
 import com.example.rona.ui.edukasi.DetailArtikelScreen
@@ -90,7 +91,7 @@ private fun NavigasiUtama(nama: String) {
             composable(Rute.BERANDA) {
                 BerandaScreen(
                     nama = nama,
-                    onCekRisiko = { navController.buka(Rute.CEK_USIA) },
+                    onCekRisiko = { navController.buka(Rute.CEK) },
                     onRawatDiri = { navController.keTab(Tab.RAWAT_DIRI) },
                     onEdukasi = { navController.keTab(Tab.EDUKASI) },
                     onPengingat = { navController.buka(Rute.PENGINGAT) },
@@ -181,12 +182,7 @@ private fun NavigasiUtama(nama: String) {
                     onKembali = { navController.popBackStack() }
                 )
             }
-            composable(Rute.CEK_USIA) {
-                SegeraHadir(
-                    judul = stringResource(R.string.cek_tombol),
-                    onKembali = { navController.popBackStack() }
-                )
-            }
+            navigasiCek(navController)
             composable(Rute.BANTUAN) {
                 // Nomor darurat tetap tampil walau layarnya belum dibuat
                 SegeraHadir(
@@ -208,8 +204,16 @@ private inline fun <reified VM : ViewModel> NavBackStackEntry.viewModel(
 // launchSingleTop: ketukan ganda tidak membuka layar yang sama dua kali
 private fun NavHostController.buka(rute: String) = navigate(rute) { launchSingleTop = true }
 
-private fun NavHostController.keTab(tab: Tab) = navigate(tab.rute) {
-    popUpTo(Rute.BERANDA) { saveState = true }
-    launchSingleTop = true
-    restoreState = true
+private fun NavHostController.keTab(tab: Tab) {
+    // Beranda selalu ada di dasar tumpukan. Kalau dibuka dengan restoreState, layar yang baru
+    // ditutup ikut dipulihkan, misalnya Edukasi yang dibuka dari hasil cek
+    if (tab == Tab.BERANDA) {
+        popBackStack(Rute.BERANDA, inclusive = false)
+        return
+    }
+    navigate(tab.rute) {
+        popUpTo(Rute.BERANDA) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
 }

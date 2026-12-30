@@ -34,9 +34,9 @@ Fase 0 dan 1 dikerjakan satu orang sampai masuk `main`, baru fitur lain dikerjak
 - [ ] Kamus tubuh (160–162)
 
 ## Fase 3: Cek risiko
-- [ ] Basis pengetahuan tiruan dan `MesinInferensi` beserta unit test
-- [ ] Pilih usia, jalur, keluhan
-- [ ] Satu layar pertanyaan dan satu layar hasil
+- [x] Basis pengetahuan tiruan dan `MesinInferensi` beserta unit test
+- [x] Pilih usia, jalur, keluhan
+- [x] Satu layar pertanyaan dan satu layar hasil
 
 ## Fase 4: Bantuan dan layanan
 - [ ] Bantuan darurat (offline)

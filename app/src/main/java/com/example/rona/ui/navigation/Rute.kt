@@ -16,8 +16,15 @@ object Rute {
     const val PROFIL = "profil"
     const val PENGINGAT = "pengingat"
     const val LAYANAN = "layanan"
+    const val CEK = "cek"
     const val CEK_USIA = "cek/usia"
+    const val CEK_JALUR = "cek/jalur"
+    const val ARG_UNTUK = "untuk"
+    const val CEK_KELUHAN = "cek/keluhan/{$ARG_UNTUK}"
+    const val CEK_PERTANYAAN = "cek/pertanyaan"
+    const val CEK_HASIL = "cek/hasil"
     const val BANTUAN = "bantuan"
 
     fun artikel(id: String) = "artikel/$id"
+    fun cekKeluhan(untuk: String) = "cek/keluhan/$untuk"
 }
