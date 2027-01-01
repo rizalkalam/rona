@@ -1,0 +1,22 @@
+<resources>
+    <string name="profil_label">AKUN SAYA</string>
+    <string name="profil_bagian_privasi">Privasi dan bantuan</string>
+    <string name="profil_privasi">Privasi dan keamanan</string>
+    <string name="profil_privasi_ket">Cara rona. menjaga informasimu</string>
+    <string name="profil_keluar">Keluar akun</string>
+    <string name="profil_catatan">Jawaban dan hasil cek risikomu tidak disimpan di akun ini.</string>
+
+    <string name="profil_ubah">Ubah profil</string>
+    <string name="profil_ubah_ket">Nama panggilan tampil di sapaan Beranda.</string>
+    <string name="profil_nama">Nama panggilan</string>
+    <string name="profil_nama_ket">Tidak perlu memakai nama lengkap.</string>
+    <string name="profil_nama_kosong">Nama panggilan belum diisi</string>
+    <string name="profil_nama_panjang">Nama panggilan maksimal 50 karakter</string>
+    <string name="profil_email_ket">Dipakai untuk masuk. Email belum bisa diubah.</string>
+    <string name="profil_simpan">Simpan perubahan</string>
+    <string name="profil_batal">Batal</string>
+
+    <string name="profil_keluar_judul">Keluar dari akun?</string>
+    <string name="profil_keluar_ket">Kamu perlu masuk lagi untuk membuka profilmu di HP ini.</string>
+    <string name="profil_keluar_ya">Ya, keluar</string>
+</resources>
