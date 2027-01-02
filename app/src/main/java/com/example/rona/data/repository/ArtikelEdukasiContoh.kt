@@ -107,6 +107,8 @@ internal val ArtikelEdukasiContoh = listOf(
         warna = WarnaArtikel.JINGGA,
         warnaKepala = WarnaArtikel.JINGGA,
         pilihan = true,
+        bacaanRawatDiri = true,
+        terkaitId = "panduan-menstruasi",
         bagian = listOf(
             BagianArtikel(
                 "Apa yang mungkin kamu rasakan?",
@@ -231,6 +233,8 @@ internal val ArtikelEdukasiContoh = listOf(
         durasiMenit = 4,
         ikon = IkonArtikel.TETES,
         warna = WarnaArtikel.HIJAU,
+        bacaanRawatDiri = true,
+        terkaitId = "panduan-vulva",
         bagian = listOf(
             BagianArtikel(
                 "Ciri keputihan normal",
@@ -335,6 +339,8 @@ internal val ArtikelEdukasiContoh = listOf(
         durasiMenit = 3,
         ikon = IkonArtikel.PERISAI,
         warna = WarnaArtikel.HIJAU,
+        bacaanRawatDiri = true,
+        terkaitId = "panduan-penis",
         bagian = listOf(
             BagianArtikel(
                 "Tanda balanitis",
@@ -372,6 +378,7 @@ internal val ArtikelEdukasiContoh = listOf(
         durasiMenit = 4,
         ikon = IkonArtikel.PERINGATAN,
         warna = WarnaArtikel.MERAH,
+        bacaanRawatDiri = true,
         bagian = listOf(
             BagianArtikel(
                 "Darurat: ke IGD atau telepon 119",

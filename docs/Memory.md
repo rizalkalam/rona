@@ -2,7 +2,7 @@
 
 Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting. Jangan isi data pribadi atau rahasia.
 
-## Kondisi terakhir (31 Desember 2026)
+## Kondisi terakhir (2 Januari 2027)
 
 - Backend online di `https://rona.uiiruang.my.id` dengan daftar, masuk, dan keluar. Aplikasi sudah tersambung di branch `fitur/sambung-backend`: sesi di DataStore dengan token terenkripsi, `allowBackup="false"`. Daftar, masuk, keluar, salah sandi, dan sesi setelah aplikasi ditutup sudah dicoba di HP. Email ganda dan mode pesawat belum.
 - Profil, lupa kata sandi, hapus akun, dan konten belum tersedia di server.
@@ -11,9 +11,11 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 - Komponen bersama `BilahJudul` dan `KartuBaris` sudah di `main` lewat PR #7.
 - Cek risiko: lima layar di `ui/cek`, perhitungan di `data/pakar`, isi contoh di `data/repository/contoh`. Sudah di `main` lewat PR #8.
 - Artikel edukasi (daftar, saring, cari, semua topik, detail), 14 artikel tiruan dari Figma. Belum dijalankan di HP.
-- Mitos atau fakta, Kuis, dan Kamus sudah punya rute, isinya masih "Segera hadir". Tombol "Lihat panduannya" sementara membuka tab Rawat diri.
-- Profil, ubah profil, dan keluar akun (Figma 08, 23, 24) di branch `fitur/profil`. Nama panggilan baru hanya tersimpan di HP dan email belum bisa diubah, karena endpoint `profil` belum ada. Privasi masih "Segera hadir".
-- Layar Rawat diri, Pengingat, Cari layanan, dan Bantuan masih "Segera hadir".
+- Mitos atau fakta: lima kartu di `ui/belajar`, tebakan hanya di memori. Sudah dicoba di HP.
+- Kuis dan Kamus sudah punya rute, isinya masih "Segera hadir".
+- Profil, ubah profil, dan keluar akun (Figma 08, 23, 24) sudah di `main` lewat PR #12. Nama panggilan baru hanya tersimpan di HP dan email belum bisa diubah, karena endpoint `profil` belum ada. Privasi masih "Segera hadir".
+- Rawat diri: saringan, tips, tiga panduan berisi empat langkah, dan bacaan terkait. Artikel dan panduan saling menautkan lewat `terkaitId`. Sudah dicoba di HP.
+- Layar Pengingat, Cari layanan, dan Bantuan masih "Segera hadir".
 - Berikutnya, urutan MVP: cek risiko, bantuan darurat, cari layanan, catatan gejala, edukasi, panduan rawat diri, profil. Belajar interaktif menyusul setelah artikel.
 - `DaftarScreen.kt` masih memakai warna dan teks langsung, bukan tema dan `strings.xml`.
 
@@ -36,6 +38,10 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 
 ## Hal yang perlu diingat
 
+- Mitos atau fakta dibuat tanpa melihat Figma 148–153. Pernyataan, jawaban, dan jurnalnya sesuai `DESAIN-SISTEM-rona.md`, tetapi penjelasan kartu, tulisan tombol, dan layar Selesai perlu dicocokkan.
+- Setiap fitur belajar punya ViewModel sendiri (`MitosFaktaViewModel`), bukan satu `BelajarViewModel`, supaya state-nya tidak bercampur. `BelajarRepository` tetap dipakai bersama.
+- Rawat diri dibuat saat Figma tidak bisa dibuka, jadi perlu dicocokkan dengan layar 07, 25, 26, 30, 31, dan 32. Yang masih sementara: judul dan langkah panduan penis (disusun dari artikel 141), kalimat pembuka panduan menstruasi, isi tips, kalimat pembuka halaman, dan judul bagian.
+- Panduan memakai rute `rawat-diri/{panduanId}`, bukan `artikel/{artikelId}` seperti tabel 7.5, supaya tombol kembali antara artikel dan panduan berjalan benar.
 - Artikel 143 (tablet tambah darah) dan 139 (PPP 28 hari) menyebut aturan minum obat, padahal aturan produk nomor 2 melarang nama obat dan dosis. Teksnya masih mengikuti Figma. Perlu diputuskan.
 - ViewModel Edukasi belum punya unit test, karena `kotlinx-coroutines-test` belum dipasang. Logika saring dan cari sudah diuji di `ArtikelUiStateTest`.
 - Nama "Ais" di Beranda masih contoh.

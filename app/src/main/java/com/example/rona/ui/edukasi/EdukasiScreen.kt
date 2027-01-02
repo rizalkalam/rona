@@ -177,7 +177,7 @@ private fun KartuBelajar(
 }
 
 @Composable
-private fun Saringan(terpilih: TargetPembaca, onPilih: (TargetPembaca) -> Unit) {
+internal fun Saringan(terpilih: TargetPembaca, onPilih: (TargetPembaca) -> Unit) {
     Row(
         modifier = Modifier.selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp)

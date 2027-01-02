@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.flowOf
 
 /** Data tiruan. Isinya disalin dari Figma dan belum disahkan dokter atau bidan. */
 class FakeArtikelRepository(
-    private val artikel: List<Artikel> = ArtikelEdukasiContoh,
+    private val artikel: List<Artikel> = ArtikelEdukasiContoh + PanduanRawatDiriContoh,
 ) : ArtikelRepository {
     override fun amatiSemua(kategori: KategoriArtikel): Flow<List<Artikel>> =
         flowOf(artikel.filter { it.kategori == kategori })
