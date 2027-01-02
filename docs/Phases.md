@@ -28,9 +28,9 @@ Fase 0 dan 1 dikerjakan satu orang sampai masuk `main`, baru fitur lain dikerjak
 - [x] Panduan Rawat diri sebagai langkah bernomor, saling menautkan dengan artikel
 
 ### Belajar interaktif (di dalam Edukasi)
-- [x] Model, `BelajarRepository`, data tiruan (baru 5 jurnal untuk mitos atau fakta)
+- [x] Model, `BelajarRepository`, data tiruan dari 10 jurnal
 - [x] Mitos atau fakta (148–153)
-- [ ] Kuis singkat dengan skor (154–159) dan unit test skornya
+- [x] Kuis singkat dengan skor (154–159) dan unit test skornya
 - [ ] Kamus tubuh (160–162)
 
 ## Fase 3: Cek risiko

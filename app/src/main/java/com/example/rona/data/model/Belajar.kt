@@ -12,3 +12,17 @@ data class KartuMitos(
     val sumber: Sumber,
     val artikelId: String? = null,
 )
+
+data class SoalKuis(
+    val id: String,
+    val pertanyaan: String,
+    val pilihan: List<PilihanKuis>,
+    val penjelasan: String,
+    val sumber: Sumber,
+    val artikelId: String? = null,
+) {
+    val jawaban: PilihanKuis? get() = pilihan.find { it.benar }
+}
+
+/** Setiap soal punya tepat satu pilihan yang benar. */
+data class PilihanKuis(val id: String, val teks: String, val benar: Boolean = false)

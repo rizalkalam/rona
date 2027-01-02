@@ -12,7 +12,8 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 - Cek risiko: lima layar di `ui/cek`, perhitungan di `data/pakar`, isi contoh di `data/repository/contoh`. Sudah di `main` lewat PR #8.
 - Artikel edukasi (daftar, saring, cari, semua topik, detail), 14 artikel tiruan dari Figma. Belum dijalankan di HP.
 - Mitos atau fakta: lima kartu di `ui/belajar`, tebakan hanya di memori. Sudah dicoba di HP.
-- Kuis dan Kamus sudah punya rute, isinya masih "Segera hadir".
+- Kuis singkat: lima soal di `ui/belajar`, skornya dihitung dari jawaban dan tidak disimpan. Belum dijalankan di HP.
+- Kamus sudah punya rute, isinya masih "Segera hadir".
 - Profil, ubah profil, dan keluar akun (Figma 08, 23, 24) sudah di `main` lewat PR #12. Nama panggilan baru hanya tersimpan di HP dan email belum bisa diubah, karena endpoint `profil` belum ada. Privasi masih "Segera hadir".
 - Rawat diri: saringan, tips, tiga panduan berisi empat langkah, dan bacaan terkait. Artikel dan panduan saling menautkan lewat `terkaitId`. Sudah dicoba di HP.
 - Layar Pengingat, Cari layanan, dan Bantuan masih "Segera hadir".
@@ -38,6 +39,7 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 
 ## Hal yang perlu diingat
 
+- Kuis dibuat tanpa melihat Figma 154–159. Soal, jawaban benar, dan jurnalnya sesuai `DESAIN-SISTEM-rona.md`, tetapi pilihan yang salah, penjelasan, dan layar Selesai perlu dicocokkan.
 - Mitos atau fakta dibuat tanpa melihat Figma 148–153. Pernyataan, jawaban, dan jurnalnya sesuai `DESAIN-SISTEM-rona.md`, tetapi penjelasan kartu, tulisan tombol, dan layar Selesai perlu dicocokkan.
 - Setiap fitur belajar punya ViewModel sendiri (`MitosFaktaViewModel`), bukan satu `BelajarViewModel`, supaya state-nya tidak bercampur. `BelajarRepository` tetap dipakai bersama.
 - Rawat diri dibuat saat Figma tidak bisa dibuka, jadi perlu dicocokkan dengan layar 07, 25, 26, 30, 31, dan 32. Yang masih sementara: judul dan langkah panduan penis (disusun dari artikel 141), kalimat pembuka panduan menstruasi, isi tips, kalimat pembuka halaman, dan judul bagian.
@@ -51,7 +53,6 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 - Kenaikan tingkat karena darah di urine (R14) dan jamur pertama kali (R09) belum bisa dihitung, karena Figma belum punya pertanyaannya.
 - Isi hasil menyebut tablet tambah darah dan PPP mengikuti Figma, padahal PRD melarang nama obat dan dosis. Perlu keputusan.
 - Tujuh layar tidak bisa dicapai di prototipe: 05, 06, 19, 83, 84, 112, 115.
-- Skor "4 dari 5 tepat" di layar 159 hanya contoh. Aplikasi harus menghitungnya.
 - Kamus di Figma berisi tujuh istilah, tetapi baru dua yang punya detail (161, 162).
 - Figma belum punya tombol hapus pengingat. Keluar akun sudah ada di layar 24.
 - Alamat API harus diakhiri garis miring, dan path di `AkunApi` tidak diawali garis miring.

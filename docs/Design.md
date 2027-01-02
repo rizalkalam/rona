@@ -73,7 +73,8 @@ Font **Plus Jakarta Sans** (lisensi OFL di `app/src/main/assets/licenses/`).
 | `KolomCari` | `ui/component/KolomCari.kt` |
 | Edukasi, Semua topik, Detail artikel | `ui/edukasi/` |
 | Rawat diri, Panduan | `ui/rawatdiri/` |
-| Mitos atau fakta, `TautanSumber` | `ui/belajar/` |
+| Mitos atau fakta, Kuis | `ui/belajar/` |
+| `Kemajuan`, `KartuJawaban`, `TautanSumber`, `KartuSelesai` | `ui/belajar/KomponenBelajar.kt` |
 | `Kartu`, `Lencana` | `ui/component/Kartu.kt` |
 | `NavigasiBawah` | `ui/navigation/NavigasiBawah.kt` |
 | Splash screen (1,2 detik) | `ui/splash/SplashScreen.kt` |
