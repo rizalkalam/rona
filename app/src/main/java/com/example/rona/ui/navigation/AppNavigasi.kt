@@ -28,6 +28,8 @@ import com.example.rona.ui.akun.DaftarRoute
 import com.example.rona.ui.akun.DaftarViewModel
 import com.example.rona.ui.akun.MasukScreen
 import com.example.rona.ui.akun.MasukViewModel
+import com.example.rona.ui.belajar.KuisScreen
+import com.example.rona.ui.belajar.KuisViewModel
 import com.example.rona.ui.belajar.MitosFaktaScreen
 import com.example.rona.ui.belajar.MitosFaktaViewModel
 import com.example.rona.ui.beranda.BerandaScreen
@@ -206,8 +208,17 @@ private fun NavigasiUtama(nama: String) {
                 )
             }
             composable(Rute.KUIS) {
-                SegeraHadir(
-                    judul = stringResource(R.string.edukasi_kuis),
+                val viewModel = it.viewModel<KuisViewModel>(KuisViewModel.Factory)
+                val uiState by viewModel.uiState.collectAsState()
+                KuisScreen(
+                    uiState = uiState,
+                    onPilih = viewModel::pilih,
+                    onLanjut = viewModel::lanjut,
+                    onUlangi = viewModel::ulangi,
+                    onArtikel = { id -> navController.buka(Rute.artikel(id)) },
+                    // Kuis bisa dibuka dari Mitos atau fakta, jadi Edukasi belum tentu tepat di belakang
+                    onEdukasi = { navController.popBackStack(Rute.EDUKASI, inclusive = false) },
+                    onCobaLagi = viewModel::muat,
                     onKembali = { navController.popBackStack() }
                 )
             }

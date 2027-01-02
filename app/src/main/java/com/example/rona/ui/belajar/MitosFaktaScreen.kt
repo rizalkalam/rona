@@ -1,6 +1,5 @@
 package com.example.rona.ui.belajar
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,22 +19,15 @@ import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.rona.R
-import com.example.rona.data.model.KartuMitos
-import com.example.rona.data.model.Sumber
 import com.example.rona.data.repository.contoh.kartuMitosContoh
-import com.example.rona.ui.cek.BilahKemajuan
 import com.example.rona.ui.cek.LabelBulat
 import com.example.rona.ui.cek.TombolGaris
 import com.example.rona.ui.component.BilahJudul
@@ -43,8 +35,6 @@ import com.example.rona.ui.component.TombolUtama
 import com.example.rona.ui.edukasi.Paragraf
 import com.example.rona.ui.edukasi.PesanEdukasi
 import com.example.rona.ui.edukasi.SedangMemuat
-import com.example.rona.ui.theme.CokelatJawaban
-import com.example.rona.ui.theme.JinggaJawaban
 import com.example.rona.ui.theme.RonaTheme
 
 /** Figma 148–153. Menebak, jawaban, dan selesai adalah keadaan di layar yang sama. */
@@ -81,16 +71,24 @@ fun MitosFaktaScreen(
                     if (uiState.tebakan == null) {
                         PilihanTebakan(onTebak)
                     } else {
-                        KartuJawaban(kartu, uiState.tepat)
+                        KartuJawaban(
+                            tepat = uiState.tepat,
+                            judul = stringResource(
+                                if (kartu.fakta) R.string.mitos_ini_fakta
+                                else R.string.mitos_ini_mitos
+                            ),
+                            penjelasan = kartu.penjelasan,
+                            sumber = kartu.sumber
+                        )
                         TombolUtama(
                             stringResource(
-                                if (uiState.terakhir) R.string.mitos_lihat_selesai
-                                else R.string.mitos_lanjut
+                                if (uiState.terakhir) R.string.belajar_lihat_selesai
+                                else R.string.belajar_lanjut
                             ),
                             onClick = onLanjut
                         )
                         kartu.artikelId?.let {
-                            TombolGaris(stringResource(R.string.mitos_baca), { onArtikel(it) })
+                            TombolGaris(stringResource(R.string.belajar_baca), { onArtikel(it) })
                         }
                     }
                 }
@@ -98,18 +96,6 @@ fun MitosFaktaScreen(
                 else -> PesanEdukasi(stringResource(R.string.mitos_kosong))
             }
         }
-    }
-}
-
-@Composable
-private fun Kemajuan(nomor: Int, total: Int) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            text = stringResource(R.string.mitos_nomor, nomor, total),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        BilahKemajuan(nomor, total)
     }
 }
 
@@ -180,88 +166,16 @@ private fun TombolTebakan(
 }
 
 @Composable
-private fun KartuJawaban(kartu: KartuMitos, tepat: Boolean) {
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = if (tepat) MaterialTheme.colorScheme.primaryContainer else JinggaJawaban,
-        // Pembaca layar langsung membacakan jawabannya setelah menebak
-        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(17.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            LabelBulat(
-                stringResource(if (tepat) R.string.mitos_tepat else R.string.mitos_belum_tepat),
-                MaterialTheme.colorScheme.surfaceContainer,
-                if (tepat) MaterialTheme.colorScheme.primary else CokelatJawaban
-            )
-            Text(
-                text = stringResource(
-                    if (kartu.fakta) R.string.mitos_ini_fakta else R.string.mitos_ini_mitos
-                ),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Text(
-                text = kartu.penjelasan,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            TautanSumber(kartu.sumber)
-        }
-    }
-}
-
-/** Sitasi jurnal yang membuka halaman jurnalnya. */
-@Composable
-internal fun TautanSumber(sumber: Sumber) {
-    val pembuka = LocalUriHandler.current
-    Text(
-        text = stringResource(R.string.mitos_sumber, sumber.sitasi),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textDecoration = TextDecoration.Underline,
-        modifier = Modifier
-            .clickable(role = Role.Button) {
-                // HP tanpa aplikasi browser melempar kesalahan ini
-                try {
-                    pembuka.openUri(sumber.url)
-                } catch (_: IllegalArgumentException) {
-                }
-            }
-            .padding(vertical = 8.dp)
-    )
-}
-
-@Composable
 private fun Selesai(
     jumlah: Int,
     onKuis: () -> Unit,
     onUlangi: () -> Unit,
     onKembali: () -> Unit,
 ) {
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.primaryContainer
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(17.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.mitos_selesai),
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.semantics { heading() }
-            )
-            Text(
-                text = stringResource(R.string.mitos_selesai_ket, jumlah),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
+    KartuSelesai(
+        judul = stringResource(R.string.mitos_selesai),
+        keterangan = stringResource(R.string.mitos_selesai_ket, jumlah)
+    )
     Paragraf(stringResource(R.string.artikel_belum_ditinjau))
     TombolUtama(stringResource(R.string.mitos_ke_kuis), onClick = onKuis)
     TombolGaris(stringResource(R.string.mitos_ulangi), onUlangi)

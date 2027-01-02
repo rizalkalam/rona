@@ -1,8 +1,10 @@
 package com.example.rona.data.repository
 
 import com.example.rona.data.model.KartuMitos
+import com.example.rona.data.model.SoalKuis
 
-/** Melempar IOException kalau data tidak bisa dibaca. */
+/** Semua fungsi melempar IOException kalau data tidak bisa dibaca. */
 interface BelajarRepository {
     suspend fun ambilKartuMitos(): List<KartuMitos>
+    suspend fun ambilSoalKuis(): List<SoalKuis>
 }
