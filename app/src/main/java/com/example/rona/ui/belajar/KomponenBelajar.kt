@@ -92,9 +92,9 @@ internal fun TautanSumber(sumber: Sumber) {
     )
 }
 
-/** Kartu hijau di layar Selesai. */
+/** Kartu hijau untuk layar Selesai dan detail istilah. */
 @Composable
-internal fun KartuSelesai(judul: String, keterangan: String) {
+internal fun KartuRingkasan(judul: String, keterangan: String) {
     Surface(
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.primaryContainer

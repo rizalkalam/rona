@@ -26,6 +26,9 @@ import com.example.rona.ui.akun.DaftarRoute
 import com.example.rona.ui.akun.DaftarViewModel
 import com.example.rona.ui.akun.MasukScreen
 import com.example.rona.ui.akun.MasukViewModel
+import com.example.rona.ui.belajar.DetailIstilahScreen
+import com.example.rona.ui.belajar.KamusScreen
+import com.example.rona.ui.belajar.KamusViewModel
 import com.example.rona.ui.belajar.KuisScreen
 import com.example.rona.ui.belajar.KuisViewModel
 import com.example.rona.ui.belajar.MitosFaktaScreen
@@ -225,8 +228,24 @@ private fun NavigasiUtama(sesi: Sesi) {
                 )
             }
             composable(Rute.KAMUS) {
-                SegeraHadir(
-                    judul = stringResource(R.string.edukasi_kamus),
+                val viewModel = it.viewModel<KamusViewModel>(KamusViewModel.Factory)
+                val uiState by viewModel.uiState.collectAsState()
+                KamusScreen(
+                    uiState = uiState,
+                    onCari = viewModel::cari,
+                    onIstilah = { id -> navController.buka(Rute.istilah(id)) },
+                    onCobaLagi = viewModel::muat,
+                    onKembali = { navController.popBackStack() }
+                )
+            }
+            composable(Rute.ISTILAH) {
+                val viewModel = it.viewModel<KamusViewModel>(KamusViewModel.Factory)
+                val uiState by viewModel.uiState.collectAsState()
+                DetailIstilahScreen(
+                    uiState = uiState,
+                    istilahId = it.arguments?.getString(Rute.ISTILAH_ID).orEmpty(),
+                    onArtikel = { id -> navController.buka(Rute.artikel(id)) },
+                    onCobaLagi = viewModel::muat,
                     onKembali = { navController.popBackStack() }
                 )
             }
