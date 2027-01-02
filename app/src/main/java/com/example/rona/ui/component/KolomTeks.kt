@@ -31,7 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.rona.ui.theme.RonaTheme
 
-/** Kolom isian satu baris dengan label di atasnya dan pesan [kesalahan] di bawahnya. */
+/** Kolom isian satu baris dengan label di atasnya dan [keterangan] atau pesan [kesalahan] di bawahnya. */
 @Composable
 fun KolomTeks(
     label: String,
@@ -44,6 +44,8 @@ fun KolomTeks(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     visualTransformation: VisualTransformation = VisualTransformation.None,
     ikonAkhir: (@Composable () -> Unit)? = null,
+    keterangan: String? = null,
+    hanyaBaca: Boolean = false,
 ) {
     val interaksi = remember { MutableInteractionSource() }
     val fokus by interaksi.collectIsFocusedAsState()
@@ -65,12 +67,14 @@ fun KolomTeks(
             value = nilai,
             onValueChange = onUbah,
             singleLine = true,
+            readOnly = hanyaBaca,
             interactionSource = interaksi,
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
             visualTransformation = visualTransformation,
             textStyle = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface
+                color = if (hanyaBaca) MaterialTheme.colorScheme.onSurfaceVariant
+                else MaterialTheme.colorScheme.onSurface
             ),
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             modifier = Modifier
@@ -85,7 +89,8 @@ fun KolomTeks(
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
                         .background(
-                            MaterialTheme.colorScheme.surfaceContainer,
+                            if (hanyaBaca) MaterialTheme.colorScheme.surfaceVariant
+                            else MaterialTheme.colorScheme.surfaceContainer,
                             MaterialTheme.shapes.medium
                         )
                         .border(1.dp, warnaGaris, MaterialTheme.shapes.medium)
@@ -106,11 +111,13 @@ fun KolomTeks(
                 }
             }
         )
-        if (kesalahan != null) {
+        val pesan = kesalahan ?: keterangan
+        if (pesan != null) {
             Text(
-                text = kesalahan,
+                text = pesan,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.error
+                color = if (kesalahan != null) MaterialTheme.colorScheme.error
+                else MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }

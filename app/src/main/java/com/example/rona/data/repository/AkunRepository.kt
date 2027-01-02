@@ -16,6 +16,9 @@ interface AkunRepository {
     /** Mendaftarkan akun baru dan langsung membuat sesi. */
     suspend fun daftar(namaPanggilan: String, email: String, sandi: String): HasilApi<Sesi>
 
+    /** Mengubah nama panggilan di sesi yang aktif. */
+    suspend fun ubahNama(namaPanggilan: String)
+
     /** Sesi di HP selalu dihapus, walaupun server tidak bisa dihubungi. */
     suspend fun keluar()
 }

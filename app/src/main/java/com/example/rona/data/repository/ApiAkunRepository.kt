@@ -38,6 +38,14 @@ class ApiAkunRepository(
     override suspend fun daftar(namaPanggilan: String, email: String, sandi: String) =
         buatSesi { api.daftar(DaftarRequest(namaPanggilan, email, sandi)) }
 
+    // Server belum punya endpoint profil, jadi nama baru hanya tersimpan di HP.
+    // Saat masuk lagi, nama kembali mengikuti server
+    override suspend fun ubahNama(namaPanggilan: String) {
+        val baru = _sesi.value?.copy(namaPanggilan = namaPanggilan) ?: return
+        penyimpan.simpan(baru)
+        _sesi.value = baru
+    }
+
     override suspend fun keluar() {
         // Hasilnya diabaikan. Token dikirim lebih dulu, baru sesi dihapus
         panggilApi { api.keluar() }

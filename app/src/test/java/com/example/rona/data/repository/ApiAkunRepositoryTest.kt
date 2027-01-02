@@ -101,6 +101,15 @@ class ApiAkunRepositoryTest {
     }
 
     @Test
+    fun ubahNamaTersimpanDiHp() = runBlocking {
+        simpanan.isi = sesiUji
+        val repository = repository()
+        repository.ubahNama("Ais")
+        assertEquals(sesiUji.copy(namaPanggilan = "Ais"), repository.sesi.value)
+        assertEquals(sesiUji.copy(namaPanggilan = "Ais"), simpanan.isi)
+    }
+
+    @Test
     fun keluarTetapMenghapusSesiSaatInternetMati() = runBlocking {
         simpanan.isi = sesiUji
         val repository = repository()
