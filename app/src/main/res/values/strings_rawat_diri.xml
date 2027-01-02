@@ -1,0 +1,19 @@
+<resources>
+    <string name="rawat_diri_label">KEBIASAAN SEHARI-HARI</string>
+    <string name="rawat_diri_pengantar">Langkah praktis untuk merawat tubuhmu setiap hari.</string>
+    <string name="rawat_diri_tips_judul">Kebiasaan setiap hari</string>
+    <string name="rawat_diri_tips_isi">Minum cukup air, jangan menahan buang air kecil, dan pakai celana dalam katun yang bersih.</string>
+    <string name="rawat_diri_panduan">Panduan perawatan</string>
+    <string name="rawat_diri_bacaan">Bacaan terkait</string>
+    <string name="rawat_diri_bacaan_info">Edukasi · %1$d menit</string>
+    <string name="rawat_diri_cek">Ada keluhan? Cek risikonya</string>
+    <string name="rawat_diri_cek_ket">Kalau menetap atau memburuk, hubungi tenaga medis.</string>
+    <string name="rawat_diri_kosong">Panduan belum tersedia.</string>
+    <string name="rawat_diri_gagal">Panduan belum bisa dimuat.</string>
+
+    <string name="panduan_info">%1$s · %2$d langkah</string>
+    <string name="panduan_label">Panduan · %1$s</string>
+    <string name="panduan_alasan">Pelajari alasannya</string>
+    <string name="panduan_kembali">Kembali ke panduan</string>
+    <string name="panduan_tidak_ada">Panduan ini tidak ditemukan.</string>
+</resources>

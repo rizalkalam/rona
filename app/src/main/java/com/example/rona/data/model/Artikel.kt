@@ -7,22 +7,30 @@ data class Artikel(
     val kategori: KategoriArtikel,
     val topik: TopikArtikel,
     val target: TargetPembaca,
-    val durasiMenit: Int,
     val ikon: IkonArtikel,
     val warna: WarnaArtikel,
     val bagian: List<BagianArtikel>,
+    /** Null untuk panduan, karena yang ditulis jumlah langkahnya. */
+    val durasiMenit: Int? = null,
     val warnaKepala: WarnaArtikel = WarnaArtikel.HIJAU,
     /** Kartu besar di halaman Edukasi. */
     val utama: Boolean = false,
     /** Tampil di daftar pendek halaman Edukasi. */
     val pilihan: Boolean = false,
+    /** Tampil sebagai bacaan di halaman Rawat diri. */
+    val bacaanRawatDiri: Boolean = false,
+    /** Pasangannya: panduan untuk artikel, artikel untuk panduan. */
+    val terkaitId: String? = null,
     val sumber: List<String> = emptyList(),
     /** Null berarti belum disahkan, jadi ditandai sebagai isi contoh. */
     val ditinjauOleh: String? = null,
     /** Null berarti memakai catatan umum. */
     val catatan: String? = null,
     val lanjutan: Lanjutan? = null,
-)
+) {
+    /** Panduan hanya punya satu bagian, dan setiap butirnya satu langkah. */
+    val jumlahLangkah: Int get() = bagian.sumOf { it.butir.size }
+}
 
 data class BagianArtikel(
     val judul: String,

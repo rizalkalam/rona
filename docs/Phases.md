@@ -24,8 +24,8 @@ Fase 0 dan 1 dikerjakan satu orang sampai masuk `main`, baru fitur lain dikerjak
 - [x] Empat keadaan layar
 - [ ] Unit test ViewModel (butuh `kotlinx-coroutines-test`)
 - [x] Semua topik edukasi
-- [ ] Tips "Kebiasaan setiap hari"
-- [ ] Panduan Rawat diri sebagai langkah bernomor, saling menautkan dengan artikel
+- [x] Tips "Kebiasaan setiap hari" (teks sementara)
+- [x] Panduan Rawat diri sebagai langkah bernomor, saling menautkan dengan artikel
 
 ### Belajar interaktif (di dalam Edukasi)
 - [ ] Model, `BelajarRepository`, data tiruan dari 10 jurnal

@@ -46,7 +46,7 @@ import com.example.rona.ui.theme.RonaTheme
 @Composable
 fun DetailArtikelScreen(
     uiState: DetailArtikelUiState,
-    onPanduan: () -> Unit,
+    onPanduan: (String) -> Unit,
     onLanjutan: (TujuanLanjutan) -> Unit,
     onCobaLagi: () -> Unit,
     onKembali: () -> Unit,
@@ -75,16 +75,23 @@ fun DetailArtikelScreen(
 @Composable
 private fun IsiArtikel(
     artikel: Artikel,
-    onPanduan: () -> Unit,
+    onPanduan: (String) -> Unit,
     onLanjutan: (TujuanLanjutan) -> Unit,
     onKembali: () -> Unit,
 ) {
     Kepala(artikel)
-    artikel.bagian.forEach { KartuBagian(it, onPanduan) }
+    artikel.bagian.forEach { KartuBagian(it, artikel.terkaitId, onPanduan) }
     KartuSumber(artikel)
     artikel.lanjutan?.let { TombolUtama(it.teks, onClick = { onLanjutan(it.tujuan) }) }
+    TombolKembali(stringResource(R.string.artikel_kembali), onKembali)
+    Catatan(artikel.catatan ?: stringResource(R.string.artikel_catatan))
+}
+
+/** Tombol putih selebar layar. */
+@Composable
+internal fun TombolKembali(teks: String, onClick: () -> Unit) {
     OutlinedButton(
-        onClick = onKembali,
+        onClick = onClick,
         shape = RoundedCornerShape(15.dp),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         colors = ButtonDefaults.outlinedButtonColors(
@@ -92,13 +99,12 @@ private fun IsiArtikel(
         ),
         modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp)
     ) {
-        Text(stringResource(R.string.artikel_kembali), style = MaterialTheme.typography.labelLarge)
+        Text(teks, style = MaterialTheme.typography.labelLarge)
     }
-    Catatan(artikel.catatan ?: stringResource(R.string.artikel_catatan))
 }
 
 @Composable
-private fun Kepala(artikel: Artikel) {
+internal fun Kepala(artikel: Artikel, label: String = artikel.info()) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -107,7 +113,7 @@ private fun Kepala(artikel: Artikel) {
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
-            text = artikel.info().uppercase(),
+            text = label.uppercase(),
             style = MaterialTheme.typography.labelMedium,
             color = artikel.warnaKepala.aksen,
             modifier = Modifier
@@ -128,7 +134,11 @@ private fun Kepala(artikel: Artikel) {
 }
 
 @Composable
-private fun KartuBagian(bagian: BagianArtikel, onPanduan: () -> Unit) {
+private fun KartuBagian(
+    bagian: BagianArtikel,
+    panduanId: String?,
+    onPanduan: (String) -> Unit,
+) {
     KartuTeks(
         judul = bagian.judul,
         warnaJudul = if (bagian.penting) MaterialTheme.colorScheme.error
@@ -137,9 +147,9 @@ private fun KartuBagian(bagian: BagianArtikel, onPanduan: () -> Unit) {
     ) {
         bagian.isi?.let { Paragraf(it) }
         bagian.butir.forEach { Butir(it) }
-        if (bagian.adaPanduan) {
+        if (bagian.adaPanduan && panduanId != null) {
             Surface(
-                onClick = onPanduan,
+                onClick = { onPanduan(panduanId) },
                 shape = MaterialTheme.shapes.small,
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 contentColor = MaterialTheme.colorScheme.primary
@@ -174,7 +184,7 @@ private fun KartuSumber(artikel: Artikel) {
 }
 
 @Composable
-private fun KartuTeks(
+internal fun KartuTeks(
     judul: String,
     warna: Color = MaterialTheme.colorScheme.surfaceContainer,
     warnaJudul: Color = MaterialTheme.colorScheme.onSurface,
@@ -204,7 +214,7 @@ private fun KartuTeks(
 }
 
 @Composable
-private fun Paragraf(teks: String, modifier: Modifier = Modifier) {
+internal fun Paragraf(teks: String, modifier: Modifier = Modifier) {
     Text(
         text = teks,
         style = MaterialTheme.typography.bodyMedium,
@@ -225,7 +235,7 @@ private fun Butir(teks: String) {
 }
 
 @Composable
-private fun Catatan(teks: String) {
+internal fun Catatan(teks: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()

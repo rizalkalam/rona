@@ -6,6 +6,8 @@ object Rute {
     const val DAFTAR = "daftar"
     const val BERANDA = "beranda"
     const val RAWAT_DIRI = "rawat-diri"
+    const val PANDUAN_ID = "panduanId"
+    const val PANDUAN = "rawat-diri/{$PANDUAN_ID}"
     const val EDUKASI = "edukasi"
     const val SEMUA_TOPIK = "edukasi/semua"
     const val MITOS_FAKTA = "edukasi/mitos-fakta"
@@ -26,5 +28,6 @@ object Rute {
     const val BANTUAN = "bantuan"
 
     fun artikel(id: String) = "artikel/$id"
+    fun panduan(id: String) = "rawat-diri/$id"
     fun cekKeluhan(untuk: String) = "cek/keluhan/$untuk"
 }

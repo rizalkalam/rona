@@ -78,10 +78,16 @@ internal val TopikArtikel.label: Int
         TopikArtikel.BANTUAN -> R.string.edukasi_topik_bantuan
     }
 
-/** Contoh: "Perempuan · 5 menit". */
+/** Contoh: "Perempuan · 5 menit", atau "Perempuan · 4 langkah" untuk panduan. */
 @Composable
-internal fun Artikel.info(): String =
-    stringResource(R.string.edukasi_info, stringResource(target.label), durasiMenit)
+internal fun Artikel.info(): String {
+    val menit = durasiMenit
+    return if (menit == null) {
+        stringResource(R.string.panduan_info, stringResource(target.label), jumlahLangkah)
+    } else {
+        stringResource(R.string.edukasi_info, stringResource(target.label), menit)
+    }
+}
 
 @Composable
 internal fun SedangMemuat(modifier: Modifier = Modifier) {

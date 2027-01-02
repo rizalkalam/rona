@@ -37,6 +37,9 @@ import com.example.rona.ui.edukasi.DetailArtikelScreen
 import com.example.rona.ui.edukasi.DetailArtikelViewModel
 import com.example.rona.ui.edukasi.EdukasiScreen
 import com.example.rona.ui.edukasi.SemuaTopikScreen
+import com.example.rona.ui.rawatdiri.PanduanScreen
+import com.example.rona.ui.rawatdiri.RawatDiriScreen
+import com.example.rona.ui.rawatdiri.RawatDiriViewModel
 import kotlinx.coroutines.launch
 
 // Dua NavHost dipisah berdasarkan sesi, supaya tombol kembali tidak bisa balik ke layar akun
@@ -107,7 +110,36 @@ private fun NavigasiUtama(nama: String) {
                 )
             }
             composable(Rute.RAWAT_DIRI) {
-                SegeraHadir(judul = stringResource(R.string.tab_rawat_diri))
+                val viewModel = it.viewModel<RawatDiriViewModel>(RawatDiriViewModel.Factory)
+                val uiState by viewModel.uiState.collectAsState()
+                RawatDiriScreen(
+                    uiState = uiState,
+                    onPilihTarget = viewModel::pilihTarget,
+                    onPanduan = { id -> navController.buka(Rute.panduan(id)) },
+                    onArtikel = { id -> navController.buka(Rute.artikel(id)) },
+                    onCekRisiko = { navController.buka(Rute.CEK) },
+                    onCobaLagi = viewModel::muat
+                )
+            }
+            composable(Rute.PANDUAN) {
+                val id = it.arguments?.getString(Rute.PANDUAN_ID).orEmpty()
+                val viewModel =
+                    it.viewModel<DetailArtikelViewModel>(DetailArtikelViewModel.factory(id))
+                val uiState by viewModel.uiState.collectAsState()
+                PanduanScreen(
+                    uiState = uiState,
+                    onArtikel = { artikelId ->
+                        navController.bukaPasangan(Rute.ARTIKEL, Rute.artikel(artikelId))
+                    },
+                    onDaftarPanduan = {
+                        // Panduan bisa dibuka dari artikel, jadi daftarnya belum tentu di belakang
+                        if (!navController.popBackStack(Rute.RAWAT_DIRI, inclusive = false)) {
+                            navController.keTab(Tab.RAWAT_DIRI)
+                        }
+                    },
+                    onCobaLagi = viewModel::muat,
+                    onKembali = { navController.popBackStack() }
+                )
             }
             composable(Rute.EDUKASI) {
                 val viewModel = it.viewModel<ArtikelViewModel>(ArtikelViewModel.Factory)
@@ -142,8 +174,9 @@ private fun NavigasiUtama(nama: String) {
                 val uiState by viewModel.uiState.collectAsState()
                 DetailArtikelScreen(
                     uiState = uiState,
-                    // Panduan Rawat diri belum dibuat, jadi sementara membuka tabnya
-                    onPanduan = { navController.keTab(Tab.RAWAT_DIRI) },
+                    onPanduan = { panduanId ->
+                        navController.bukaPasangan(Rute.PANDUAN, Rute.panduan(panduanId))
+                    },
                     onLanjutan = { tujuan ->
                         navController.buka(
                             when (tujuan) {
@@ -218,6 +251,12 @@ private inline fun <reified VM : ViewModel> NavBackStackEntry.viewModel(
 
 // launchSingleTop: ketukan ganda tidak membuka layar yang sama dua kali
 private fun NavHostController.buka(rute: String) = navigate(rute) { launchSingleTop = true }
+
+// Artikel dan panduan saling menautkan. Kalau pasangannya tepat di belakang, cukup kembali
+// supaya tumpukan layar tidak terus bertambah
+private fun NavHostController.bukaPasangan(pola: String, rute: String) {
+    if (previousBackStackEntry?.destination?.route == pola) popBackStack() else buka(rute)
+}
 
 private fun NavHostController.keTab(tab: Tab) {
     // Beranda selalu ada di dasar tumpukan. Kalau dibuka dengan restoreState, layar yang baru
