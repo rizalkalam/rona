@@ -4,18 +4,19 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 
 ## Kondisi terakhir (2 Januari 2027)
 
-- Backend online di `https://rona.uiiruang.my.id` dengan daftar, masuk, dan keluar. Aplikasi sudah tersambung di branch `fitur/sambung-backend`: sesi di DataStore dengan token terenkripsi, `allowBackup="false"`, tombol Keluar sementara di tab Profil. Daftar, masuk, keluar, salah sandi, dan sesi setelah aplikasi ditutup sudah dicoba di HP. Email ganda dan mode pesawat belum.
+- Backend online di `https://rona.uiiruang.my.id` dengan daftar, masuk, dan keluar. Aplikasi sudah tersambung di branch `fitur/sambung-backend`: sesi di DataStore dengan token terenkripsi, `allowBackup="false"`. Daftar, masuk, keluar, salah sandi, dan sesi setelah aplikasi ditutup sudah dicoba di HP. Email ganda dan mode pesawat belum.
 - Profil, lupa kata sandi, hapus akun, dan konten belum tersedia di server.
 - Selesai: tema, struktur folder, splash screen, Beranda, Masuk, Buat akun (PR #1, #3, #4, #5 sudah di `main`).
 - Navigasi Fase 1 (Navigation Compose 2.10.2). Tab sudah Beranda, Edukasi, Rawat diri, Profil. Lonceng membuka Pengingat. Beranda mengikuti Figma 29 Des. Diuji di HP OPPO CPH2113. Sudah di `main` lewat PR #6.
 - Komponen bersama `BilahJudul` dan `KartuBaris` sudah di `main` lewat PR #7.
 - Cek risiko: lima layar di `ui/cek`, perhitungan di `data/pakar`, isi contoh di `data/repository/contoh`. Sudah di `main` lewat PR #8.
 - Artikel edukasi (daftar, saring, cari, semua topik, detail), 14 artikel tiruan dari Figma. Belum dijalankan di HP.
-- Mitos atau fakta: lima kartu di `ui/belajar`, tebakan hanya di memori. Belum dijalankan di HP.
+- Mitos atau fakta: lima kartu di `ui/belajar`, tebakan hanya di memori. Sudah dicoba di HP.
 - Kuis singkat: lima soal di `ui/belajar`, skornya dihitung dari jawaban dan tidak disimpan. Belum dijalankan di HP.
 - Kamus tubuh: tujuh istilah dengan pencarian dan detail di `ui/belajar`. Belum dijalankan di HP.
-- Rawat diri: saringan, tips, tiga panduan berisi empat langkah, dan bacaan terkait. Artikel dan panduan saling menautkan lewat `terkaitId`. Belum dijalankan di HP.
-- Layar Profil, Pengingat, Cari layanan, dan Bantuan masih "Segera hadir".
+- Profil, ubah profil, dan keluar akun (Figma 08, 23, 24) sudah di `main` lewat PR #12. Nama panggilan baru hanya tersimpan di HP dan email belum bisa diubah, karena endpoint `profil` belum ada. Privasi masih "Segera hadir".
+- Rawat diri: saringan, tips, tiga panduan berisi empat langkah, dan bacaan terkait. Artikel dan panduan saling menautkan lewat `terkaitId`. Sudah dicoba di HP.
+- Layar Pengingat, Cari layanan, dan Bantuan masih "Segera hadir".
 - Berikutnya, urutan MVP: cek risiko, bantuan darurat, cari layanan, catatan gejala, edukasi, panduan rawat diri, profil. Belajar interaktif menyusul setelah artikel.
 - `DaftarScreen.kt` masih memakai warna dan teks langsung, bukan tema dan `strings.xml`.
 
