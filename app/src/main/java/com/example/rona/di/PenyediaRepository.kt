@@ -9,8 +9,10 @@ import com.example.rona.data.repository.AkunRepository
 import com.example.rona.data.repository.ApiAkunRepository
 import com.example.rona.data.repository.ArtikelRepository
 import com.example.rona.data.repository.BasisPengetahuanRepository
+import com.example.rona.data.repository.BelajarRepository
 import com.example.rona.data.repository.FakeArtikelRepository
 import com.example.rona.data.repository.FakeBasisPengetahuanRepository
+import com.example.rona.data.repository.FakeBelajarRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -20,6 +22,7 @@ object PenyediaRepository {
     lateinit var akun: AkunRepository
         private set
     val artikel: ArtikelRepository = FakeArtikelRepository()
+    val belajar: BelajarRepository = FakeBelajarRepository()
     val basisPengetahuan: BasisPengetahuanRepository = FakeBasisPengetahuanRepository()
 
     fun pasang(context: Context) {

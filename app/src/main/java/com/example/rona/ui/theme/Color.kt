@@ -35,3 +35,7 @@ val MerahMudaMagenta = Color(0xFFFBE6F0)
 val TeksMagenta = Color(0xFF8A2A5B)
 val BiruMuda = Color(0xFFE6EDFB)
 val BiruTua = Color(0xFF25466B)
+
+// Jawaban belum tepat di mitos atau fakta dan kuis
+val JinggaJawaban = Color(0xFFFFF0E0)
+val CokelatJawaban = Color(0xFF9B421D)

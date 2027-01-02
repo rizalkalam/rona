@@ -1,0 +1,20 @@
+<resources>
+    <string name="mitos_nomor">%1$d dari %2$d</string>
+    <string name="mitos_label">MENURUTMU, INI MITOS ATAU FAKTA?</string>
+    <string name="mitos_mitos">Mitos</string>
+    <string name="mitos_fakta">Fakta</string>
+    <string name="mitos_tepat">TEPAT</string>
+    <string name="mitos_belum_tepat">BELUM TEPAT</string>
+    <string name="mitos_ini_mitos">Ini mitos</string>
+    <string name="mitos_ini_fakta">Ini fakta</string>
+    <string name="mitos_sumber">Sumber: %1$s</string>
+    <string name="mitos_lanjut">Lanjut</string>
+    <string name="mitos_lihat_selesai">Selesai</string>
+    <string name="mitos_baca">Baca artikelnya</string>
+    <string name="mitos_selesai">Selesai!</string>
+    <string name="mitos_selesai_ket">Kamu sudah menebak %1$d pernyataan. Lanjutkan belajar lewat kuis singkat.</string>
+    <string name="mitos_ke_kuis">Coba kuis singkat</string>
+    <string name="mitos_ulangi">Ulangi dari awal</string>
+    <string name="mitos_gagal">Kartu belum bisa dimuat.</string>
+    <string name="mitos_kosong">Belum ada kartu.</string>
+</resources>

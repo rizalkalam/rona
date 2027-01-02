@@ -11,7 +11,8 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 - Komponen bersama `BilahJudul` dan `KartuBaris` sudah di `main` lewat PR #7.
 - Cek risiko: lima layar di `ui/cek`, perhitungan di `data/pakar`, isi contoh di `data/repository/contoh`. Sudah di `main` lewat PR #8.
 - Artikel edukasi (daftar, saring, cari, semua topik, detail), 14 artikel tiruan dari Figma. Belum dijalankan di HP.
-- Mitos atau fakta, Kuis, dan Kamus sudah punya rute, isinya masih "Segera hadir".
+- Mitos atau fakta: lima kartu di `ui/belajar`, tebakan hanya di memori. Belum dijalankan di HP.
+- Kuis dan Kamus sudah punya rute, isinya masih "Segera hadir".
 - Rawat diri: saringan, tips, tiga panduan berisi empat langkah, dan bacaan terkait. Artikel dan panduan saling menautkan lewat `terkaitId`. Belum dijalankan di HP.
 - Layar Profil, Pengingat, Cari layanan, dan Bantuan masih "Segera hadir".
 - Berikutnya, urutan MVP: cek risiko, bantuan darurat, cari layanan, catatan gejala, edukasi, panduan rawat diri, profil. Belajar interaktif menyusul setelah artikel.
@@ -36,6 +37,8 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 
 ## Hal yang perlu diingat
 
+- Mitos atau fakta dibuat tanpa melihat Figma 148–153. Pernyataan, jawaban, dan jurnalnya sesuai `DESAIN-SISTEM-rona.md`, tetapi penjelasan kartu, tulisan tombol, dan layar Selesai perlu dicocokkan.
+- Setiap fitur belajar punya ViewModel sendiri (`MitosFaktaViewModel`), bukan satu `BelajarViewModel`, supaya state-nya tidak bercampur. `BelajarRepository` tetap dipakai bersama.
 - Rawat diri dibuat saat Figma tidak bisa dibuka, jadi perlu dicocokkan dengan layar 07, 25, 26, 30, 31, dan 32. Yang masih sementara: judul dan langkah panduan penis (disusun dari artikel 141), kalimat pembuka panduan menstruasi, isi tips, kalimat pembuka halaman, dan judul bagian.
 - Panduan memakai rute `rawat-diri/{panduanId}`, bukan `artikel/{artikelId}` seperti tabel 7.5, supaya tombol kembali antara artikel dan panduan berjalan benar.
 - Artikel 143 (tablet tambah darah) dan 139 (PPP 28 hari) menyebut aturan minum obat, padahal aturan produk nomor 2 melarang nama obat dan dosis. Teksnya masih mengikuti Figma. Perlu diputuskan.

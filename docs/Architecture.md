@@ -51,7 +51,7 @@ Rute, class diagram, ERD, dan sequence diagram ada di [DESAIN-SISTEM-rona.md](re
 
 ## Belajar interaktif
 
-Mitos atau fakta, kuis, dan kamus memakai `BelajarViewModel` dan `BelajarRepository` di `ui/belajar/`. Isinya ada di HP, jadi bisa dipakai offline. Jawaban dan skor kuis hanya ada di memori.
+Mitos atau fakta, kuis, dan kamus memakai `BelajarRepository`, dengan satu ViewModel per layar di `ui/belajar/`. Isinya ada di HP, jadi bisa dipakai offline. Jawaban dan skor kuis hanya ada di memori.
 
 ## API (Retrofit)
 
