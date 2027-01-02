@@ -39,6 +39,10 @@ class FakeAkunRepository : AkunRepository {
         return buatSesi(akunBaru)
     }
 
+    override suspend fun ubahNama(namaPanggilan: String) {
+        _sesi.value = _sesi.value?.copy(namaPanggilan = namaPanggilan)
+    }
+
     override suspend fun keluar() {
         _sesi.value = null
     }

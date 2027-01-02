@@ -1,18 +1,15 @@
 package com.example.rona.ui.navigation
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavBackStackEntry
@@ -22,6 +19,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.rona.R
+import com.example.rona.data.model.Sesi
 import com.example.rona.data.model.TujuanLanjutan
 import com.example.rona.di.PenyediaRepository
 import com.example.rona.ui.akun.DaftarRoute
@@ -33,12 +31,16 @@ import com.example.rona.ui.belajar.MitosFaktaViewModel
 import com.example.rona.ui.beranda.BerandaScreen
 import com.example.rona.ui.cek.navigasiCek
 import com.example.rona.ui.component.SegeraHadir
-import com.example.rona.ui.component.TombolUtama
 import com.example.rona.ui.edukasi.ArtikelViewModel
 import com.example.rona.ui.edukasi.DetailArtikelScreen
 import com.example.rona.ui.edukasi.DetailArtikelViewModel
 import com.example.rona.ui.edukasi.EdukasiScreen
 import com.example.rona.ui.edukasi.SemuaTopikScreen
+import com.example.rona.ui.profil.KeluarAkunScreen
+import com.example.rona.ui.profil.KeluarAkunViewModel
+import com.example.rona.ui.profil.ProfilScreen
+import com.example.rona.ui.profil.UbahProfilScreen
+import com.example.rona.ui.profil.UbahProfilViewModel
 import com.example.rona.ui.rawatdiri.PanduanScreen
 import com.example.rona.ui.rawatdiri.RawatDiriScreen
 import com.example.rona.ui.rawatdiri.RawatDiriViewModel
@@ -53,7 +55,7 @@ fun AppNavigasi(masukViewModel: MasukViewModel, daftarViewModel: DaftarViewModel
     if (!siap) return
     val sesiAktif = sesi
     if (sesiAktif == null) NavigasiAkun(masukViewModel, daftarViewModel)
-    else NavigasiUtama(nama = sesiAktif.namaPanggilan)
+    else NavigasiUtama(sesiAktif)
 }
 
 @Composable
@@ -80,7 +82,7 @@ private fun NavigasiAkun(masukViewModel: MasukViewModel, daftarViewModel: Daftar
 }
 
 @Composable
-private fun NavigasiUtama(nama: String) {
+private fun NavigasiUtama(sesi: Sesi) {
     val navController = rememberNavController()
     val entri by navController.currentBackStackEntryAsState()
     val rute = entri?.destination?.route ?: Rute.BERANDA
@@ -102,7 +104,7 @@ private fun NavigasiUtama(nama: String) {
         ) {
             composable(Rute.BERANDA) {
                 BerandaScreen(
-                    nama = nama,
+                    nama = sesi.namaPanggilan,
                     onCekRisiko = { navController.buka(Rute.CEK) },
                     onRawatDiri = { navController.keTab(Tab.RAWAT_DIRI) },
                     onEdukasi = { navController.keTab(Tab.EDUKASI) },
@@ -218,15 +220,43 @@ private fun NavigasiUtama(nama: String) {
                 )
             }
             composable(Rute.PROFIL) {
-                val scope = rememberCoroutineScope()
-                Box(Modifier.fillMaxSize()) {
-                    SegeraHadir(judul = stringResource(R.string.tab_profil))
-                    TombolUtama(
-                        teks = stringResource(R.string.akun_keluar),
-                        onClick = { scope.launch { PenyediaRepository.akun.keluar() } },
-                        modifier = Modifier.align(Alignment.BottomCenter).padding(22.dp)
-                    )
+                ProfilScreen(
+                    nama = sesi.namaPanggilan,
+                    email = sesi.email,
+                    onUbah = { navController.buka(Rute.UBAH_PROFIL) },
+                    onPrivasi = { navController.buka(Rute.PRIVASI) },
+                    onCariLayanan = { navController.buka(Rute.LAYANAN) },
+                    onBantuan = { navController.buka(Rute.BANTUAN) },
+                    onKeluar = { navController.buka(Rute.KELUAR_AKUN) }
+                )
+            }
+            composable(Rute.UBAH_PROFIL) {
+                val viewModel = it.viewModel<UbahProfilViewModel>(UbahProfilViewModel.Factory)
+                val uiState by viewModel.uiState.collectAsState()
+                LaunchedEffect(uiState.tersimpan) {
+                    if (uiState.tersimpan) navController.popBackStack(Rute.PROFIL, inclusive = false)
                 }
+                UbahProfilScreen(
+                    uiState = uiState,
+                    onUbahNama = viewModel::ubahNama,
+                    onSimpan = viewModel::simpan,
+                    onKembali = { navController.popBackStack(Rute.PROFIL, inclusive = false) }
+                )
+            }
+            composable(Rute.KELUAR_AKUN) {
+                val viewModel = it.viewModel<KeluarAkunViewModel>(KeluarAkunViewModel.Factory)
+                val memuat by viewModel.memuat.collectAsState()
+                KeluarAkunScreen(
+                    memuat = memuat,
+                    onKeluar = viewModel::keluar,
+                    onKembali = { navController.popBackStack(Rute.PROFIL, inclusive = false) }
+                )
+            }
+            composable(Rute.PRIVASI) {
+                SegeraHadir(
+                    judul = stringResource(R.string.profil_privasi),
+                    onKembali = { navController.popBackStack() }
+                )
             }
             composable(Rute.PENGINGAT) {
                 SegeraHadir(
