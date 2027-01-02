@@ -172,7 +172,7 @@ private fun Selesai(
     onUlangi: () -> Unit,
     onKembali: () -> Unit,
 ) {
-    KartuSelesai(
+    KartuRingkasan(
         judul = stringResource(R.string.mitos_selesai),
         keterangan = stringResource(R.string.mitos_selesai_ket, jumlah)
     )

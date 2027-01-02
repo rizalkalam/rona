@@ -71,7 +71,7 @@ fun KuisScreen(
                     }
                 }
                 uiState.selesai -> {
-                    KartuSelesai(
+                    KartuRingkasan(
                         judul = stringResource(
                             R.string.kuis_skor, uiState.skor, uiState.daftar.size
                         ),

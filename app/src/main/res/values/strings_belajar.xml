@@ -24,4 +24,11 @@
     <string name="kuis_ulangi">Ulangi kuis</string>
     <string name="kuis_gagal">Soal belum bisa dimuat.</string>
     <string name="kuis_kosong">Belum ada soal.</string>
+
+    <string name="kamus_pengantar">Arti istilah tentang tubuh dengan bahasa sehari-hari.</string>
+    <string name="kamus_cari">Cari istilah</string>
+    <string name="kamus_kembali">Kembali ke kamus</string>
+    <string name="kamus_gagal">Kamus belum bisa dimuat.</string>
+    <string name="kamus_kosong">Istilah belum ditemukan. Coba kata lain.</string>
+    <string name="kamus_tidak_ada">Istilah ini tidak ditemukan.</string>
 </resources>

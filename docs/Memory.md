@@ -13,7 +13,7 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 - Artikel edukasi (daftar, saring, cari, semua topik, detail), 14 artikel tiruan dari Figma. Belum dijalankan di HP.
 - Mitos atau fakta: lima kartu di `ui/belajar`, tebakan hanya di memori. Belum dijalankan di HP.
 - Kuis singkat: lima soal di `ui/belajar`, skornya dihitung dari jawaban dan tidak disimpan. Belum dijalankan di HP.
-- Kamus sudah punya rute, isinya masih "Segera hadir".
+- Kamus tubuh: tujuh istilah dengan pencarian dan detail di `ui/belajar`. Belum dijalankan di HP.
 - Rawat diri: saringan, tips, tiga panduan berisi empat langkah, dan bacaan terkait. Artikel dan panduan saling menautkan lewat `terkaitId`. Belum dijalankan di HP.
 - Layar Profil, Pengingat, Cari layanan, dan Bantuan masih "Segera hadir".
 - Berikutnya, urutan MVP: cek risiko, bantuan darurat, cari layanan, catatan gejala, edukasi, panduan rawat diri, profil. Belajar interaktif menyusul setelah artikel.
@@ -52,7 +52,7 @@ Ingatan bersama tim dan AI. Perbarui setiap ada keputusan atau perubahan penting
 - Kenaikan tingkat karena darah di urine (R14) dan jamur pertama kali (R09) belum bisa dihitung, karena Figma belum punya pertanyaannya.
 - Isi hasil menyebut tablet tambah darah dan PPP mengikuti Figma, padahal PRD melarang nama obat dan dosis. Perlu keputusan.
 - Tujuh layar tidak bisa dicapai di prototipe: 05, 06, 19, 83, 84, 112, 115.
-- Kamus di Figma berisi tujuh istilah, tetapi baru dua yang punya detail (161, 162).
+- Kamus dibuat tanpa melihat Figma 160–162. Nama yang pasti hanya Buah zakar dan Anyang-anyangan. Keputihan, Mimpi basah, Rahim, Vagina, dan Vulva masih sementara dan perlu dicocokkan.
 - Figma belum punya tombol hapus pengingat. Keluar akun sudah ada di layar 24.
 - Alamat API harus diakhiri garis miring, dan path di `AkunApi` tidak diawali garis miring.
 - Jawaban 401 pada permintaan bertoken belum menghapus sesi. Perlu dibuat saat endpoint profil dipakai.

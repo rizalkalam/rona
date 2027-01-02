@@ -26,3 +26,10 @@ data class SoalKuis(
 
 /** Setiap soal punya tepat satu pilihan yang benar. */
 data class PilihanKuis(val id: String, val teks: String, val benar: Boolean = false)
+
+data class Istilah(
+    val id: String,
+    val nama: String,
+    val penjelasan: String,
+    val artikelId: String? = null,
+)

@@ -13,6 +13,8 @@ object Rute {
     const val MITOS_FAKTA = "edukasi/mitos-fakta"
     const val KUIS = "edukasi/kuis"
     const val KAMUS = "edukasi/kamus"
+    const val ISTILAH_ID = "istilahId"
+    const val ISTILAH = "edukasi/kamus/{$ISTILAH_ID}"
     const val ARTIKEL_ID = "artikelId"
     const val ARTIKEL = "artikel/{$ARTIKEL_ID}"
     const val PROFIL = "profil"
@@ -28,6 +30,7 @@ object Rute {
     const val BANTUAN = "bantuan"
 
     fun artikel(id: String) = "artikel/$id"
+    fun istilah(id: String) = "edukasi/kamus/$id"
     fun panduan(id: String) = "rawat-diri/$id"
     fun cekKeluhan(untuk: String) = "cek/keluhan/$untuk"
 }

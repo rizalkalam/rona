@@ -31,7 +31,7 @@ Fase 0 dan 1 dikerjakan satu orang sampai masuk `main`, baru fitur lain dikerjak
 - [x] Model, `BelajarRepository`, data tiruan dari 10 jurnal
 - [x] Mitos atau fakta (148–153)
 - [x] Kuis singkat dengan skor (154–159) dan unit test skornya
-- [ ] Kamus tubuh (160–162)
+- [x] Kamus tubuh (160–162)
 
 ## Fase 3: Cek risiko
 - [x] Basis pengetahuan tiruan dan `MesinInferensi` beserta unit test
